@@ -1,0 +1,1099 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=14pt,top=1in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable}
+\usepackage[hidelinks,pdfauthor={Qian Peng and Peiwei Wu},pdftitle={Auslander's conjecture in dimension eight}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*{\l@section}[2]{%
+  \addpenalty{-\@highpenalty}\vskip 3.2pt
+  \begingroup
+  \bfseries\@dottedtocline{1}{0em}{2.1em}{#1}{#2}%
+  \endgroup}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{2.1em}{2.9em}}
+\makeatother
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=6000
+\widowpenalty=6000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\aff}{\operatorname{Aff}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\rad}{\operatorname{Rad}}
+\newcommand{\lie}[1]{\mathfrak{#1}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\modulecase}[4]{$#1$ & $#2$ & $#3$ & \S\ref{#4}\\}
+\title{Auslander's conjecture in dimension eight}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every group acting properly discontinuously and cocompactly by affine transformations of real eight-space is virtually polycyclic. We allow arbitrary Levi factors and extensions between their real modules. After division by the solvable radical orbits, a hypothetical counterexample must have a one-dimensional fiber. We recover an affine seven-space on the quotient, including when the cyclic kernel acts by a shear. We give a proof in dimension seven as well. For the split orthogonal six, a comparison of two affine offsets obstructs returns along three commuting unipotent directions. In signature $(4,3)$ a signed exterior-volume estimate and a choice of enclosing hypersurface force a degree-one map to a two-sphere whose pulled-back tangent bundle contains a line. The latter argument also treats the split group of type $G_2$.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+A subgroup $\Gamma<\aff(\R^n)$ is \emph{crystallographic} if its translates of some compact set cover $\R^n$ and, for any two compact sets $C,D$, only finitely many $\gamma\in\Gamma$ satisfy $\gamma C\cap D\ne\varnothing$. Write $A(n)$ for the assertion that every such group is virtually solvable. Auslander's conjecture~\cite{Auslander} asks for $A(n)$ in every dimension.
+
+\begin{theorem}\label{main}
+Every affine crystallographic group in dimension at most eight is virtually polycyclic. In particular, the fundamental group of a compact complete affine eight-manifold is virtually polycyclic.
+\end{theorem}
+
+The action is on the whole affine space. Compactness is essential even for irreducible linear holonomy in split signature $(4,3)$, where free groups can act properly~\cite[Theorem B]{AMSodd}. Fried and Goldman~\cite{FG} established the three-dimensional result. Abels, Margulis, Slutsky and Soifer~\cite{AMSS} proved the conjecture through dimension six. The questions about the seven-dimensional representations of $\SO_0(4,3)$ and split $G_2$ in \cite[\S8]{AMSproblems} identify a change in the geometry. Reversing an element preserves the sign of its translation along the oriented fixed axis. Both symmetric spaces have dimension greater than seven, so comparison of dimensions alone also leaves these cases open.
+
+The following two assertions separate the geometric obstructions in dimension seven from the passage to dimension eight.
+\begin{theorem}\label{seven}
+The assertion $A(7)$ holds without a restriction on the semisimple part of the affine Zariski closure.
+\end{theorem}
+\begin{theorem}\label{reduction}
+If a crystallographic group in dimension eight is not virtually solvable, a subgroup of finite index fits into a central extension
+\[
+  1\longrightarrow\Z\longrightarrow\Gamma_0\longrightarrow\Pi\longrightarrow 1
+\]
+in which $\Pi$ is an affine crystallographic group in dimension seven which is not virtually solvable. The kernel is the largest solvable normal subgroup of $\Gamma_0$. Its generator is a translation or the time-one map of $x\mapsto Nx+b$ with $\rank N=1$, $N^2=0$, $Nb\ne0$. In the latter case the extension virtually splits. In particular $A(8)\Longleftrightarrow A(7)$.
+\end{theorem}
+
+The proof of Theorem~\ref{reduction} is independent of Theorem~\ref{seven}. The reverse construction is simply
+$(x,t)\mapsto(gx,t+k)$ for $(g,k)\in\Gamma\times\Z$. The vertical translations explain a difficulty with projecting to a summand. An escaping sequence with bounded horizontal endpoints may act trivially on the horizontal space. Even in the absence of a kernel a vertical shear can be unbounded on a bounded set.
+
+\paragraph{Organization and relation to earlier work.}
+We use Tomanov's homogeneous-space reduction~\cite{Tomanov}, in the setting of \cite{DP}. The effective tangent module gives a list of 22 possibilities in dimension eight and shorter lists below it. Table~\ref{inventory} specifies where each is excluded. For a one-dimensional fiber we prove that an affine transversal exists. In the other cases we either produce long words with bounded input and output or contradict the nonzero top homology of a compact quotient. The mixed cases require simultaneous control of expanding spaces, a Lorentz rotation and a scalar shear. In particular the result of \cite{AMSline} for $\SO(n+1,n)$ with an extra dimension and even $n$ does not address the odd value $n=3$ here.
+
+We build on the triangular and rotation arguments of SauersML~\cite{Sauers} and on the authors' work on dimension seven, split $G_2$ and finite-volume ends~\cite{Seven,Ends,Split}. We give the arguments needed here in full. In the split six we pass from a flag sign to a bound on homology by excluding local returns. For both split sevens we use a common degree argument. Its key geometric step is to vary the enclosing hypersurface so that a single large singular value cannot spoil the estimate. The last two entries of the eight-dimensional list admit a common proof using a finite-volume end in $\SL_4(\R)/\SO(4)$. We include the nondivergence and normalizer arguments in this matrix size. No result from these research manuscripts or from an unpublished proof of a lower-dimensional case is required.
+
+\paragraph{Why the order of the blocks matters.}
+For instance, consider two independent hyperbolic standard modules $E,F$ and two trivial lines. If the lines are consecutive, passing to a commutator subgroup makes the change in those coordinates a vector increment over the preceding fixed point. An inverse conjugate cancels it. In the order $E,T,F,T$ the first line can force the $F$ coordinate, which in turn drives the last line. In a suitable frame one element acts on the two neutral coordinates by
+\[
+ (t,z)\longmapsto (t+\beta,z+\delta t+\epsilon).
+\]
+The $k$-th iterate contributes $\delta\beta k(k-1)/2$ to the second coordinate. Controlling only the two linear drifts misses this term. For the even standards a symmetric word cancels the quadratic contribution. For two threes a free parameter on the intersection of expanding planes cancels the remaining linear error. This distinction is one reason to keep the real module list separate from the analysis of the extensions.
+
+\clearpage
+\begingroup
+\small
+\setlength{\baselineskip}{11.9pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The effective action}\label{effective}
+We use real homology and cohomological dimension throughout. Algebraic density means real Zariski density. We take finite covers freely when testing polynomial identities, using all lifts. For an action we always remove any finite kernel before using freeness.
+
+\subsection{The quotient and its coordinates}
+Enlarge a compact covering set to a connected relatively compact open one. The overlap graph of its translates is connected and locally finite, which gives finite generation. By Selberg's lemma~\cite{Selberg} in homogeneous coordinates and further finite index, arrange torsion-freeness, connected algebraic closure $A$, membership in real identity components as needed, and orientations. Properness makes all stabilizers finite, hence trivial. Finite index preserves compactness and density in a connected algebraic group.
+
+Write $U$ for the unipotent radical of $A$, $S$ for the semisimple part of a maximal reductive subgroup, and $D=\Gamma\cap\rad A$. Complete reducibility in homogeneous coordinates gives a fixed origin for the reductive group. By \cite[Proposition 2.1]{Tomanov}, $U$ is transitive. Indeed the orbit of the origin is the full $A$-orbit, a closed cell by the unipotent orbit theorem. Its quotient is compact and aspherical for the same group, so comparison of cohomological dimensions makes the orbit open. We thus have a homogeneous space with a maximal reductive subgroup in the stabilizer.
+
+Collapse the orbits of the algebraic closure of $D$. By \cite[Proposition 2.3 and its proof]{Tomanov}, the resulting action of $\Gamma/D$ on a unipotent homogeneous space $Z$ is proper and cocompact. The orbit map is a submersion. Take a torsion-free finite-index subgroup $\Pi$ of $\Gamma/D< A/\rad A$ and its inverse image upstairs. Make the algebraic group on $Z$ effective, and call its semisimple Levi group $L$. Set
+\[
+ m=\dim Z,\qquad d=d(L)=\dim(L/K_L)
+\]
+with $K_L$ maximal compact. Any solvable normal subgroup of $\Pi$ has solvable normal algebraic closure in the original semisimple quotient, hence is finite and trivial. The kernel on $Z$ is finite by properness. Projection of the effective image to its semisimple quotient therefore remains injective. The effective image is discrete by properness, and the identity component of the ordinary closure of its projection is solvable by Auslander's projection theorem~\cite[Theorem 8.24]{Rag}. Its Lie algebra is invariant under the dense group, hence is a solvable ideal and zero. Thus the projection is discrete, as in \cite[Proposition 2.4]{Tomanov}. Dropping compact factors or finite centers is proper on the ambient groups and loses at most a finite kernel.
+
+Write $Z=U_0/V_0$ with unipotent $U_0$ and reductive-invariant stabilizer $V_0$. Starting at $\lie u_0$ and ending at $\lie v_0$, form a reductive-invariant chain. At a term $\lie a\supsetneq\lie v_0$ take the kernel of an irreducible quotient of
+$\lie a/(\lie v_0+[\lie a,\lie a])$. This space is nonzero since a proper subalgebra in a nilpotent algebra is contained in a codimension-one ideal. Each kernel is an ideal in the preceding algebra. Exponentiate equivariant linear sections and multiply in descending order. Removing the vector quotients successively gives unique polynomial coordinates by the finite Baker--Campbell--Hausdorff formula. At each step the remaining left multiplier adds its image in the vector quotient, giving
+\begin{equation}\label{tri}
+ x_j\longmapsto A_jx_j+f_j(x_1,\ldots,x_{j-1})
+\end{equation}
+with polynomial $f_j$ and diagonal reductive action. Thus $Z$ is contractible and the tangent module $W$ at the reductive fixed point is faithful on the Lie algebra of $L$. By the differential it is a quotient of the original module on restriction to a lift of $\lie l$ by simple ideals. If $m=n$, the fibers are points, $D=1$, and we keep the original affine coordinates, made triangular by successive unipotent fixed subspaces.
+
+After orientation covers the two contractible spaces for $\Pi$ give
+\begin{equation}\label{dimension}
+ H_m(\Pi)=\R,\qquad \cd\Pi=m\le d .
+\end{equation}
+If $m=0$ the quotient is finite. Virtual solvability of $\Pi$ suffices since $D$ is solvable. For a virtually solvable crystallographic group, take connected solvable algebraic closure after finite index. The intersection with its unipotent radical is finitely generated nilpotent by the discrete subgroup theorem for simply connected nilpotent groups~\cite{Rag}. The quotient is finitely generated abelian. This proves virtual polycyclicity.
+
+\subsection{Rank and equality}
+If all simple factors have real rank at most one, \cite[Theorem 1.2]{Tomanov} applies to the homogeneous action above, including compact factors. Suppose henceforth that a higher-rank factor survives. Equality in \eqref{dimension} would force a uniform lattice in the noncompact adjoint product by ordinary top homology. We record why this is impossible.
+
+Such a lattice contains an infinite subgroup $J$ whose first cohomology vanishes for every finite-dimensional real representation, also on passage to finite index. Indeed $d\le8$ in the equality case. The smallest higher-rank symmetric dimensions are $5,6$, for $\SL_3(\R)$ and $\Sp_4(\R)$, and any noncompact factor costs at least two dimensions. There is at most one rank-one factor. Apply Starkov's vanishing theorem~\cite[Theorem 2]{Starkov} unless there is a lattice projection to an exceptional real or complex hyperbolic factor. A discrete projection is uniform and its kernel is a uniform lattice in the higher-rank factor by the compact fiber over the identity coset. Use this kernel for $J$. A nondiscrete projection stays nondiscrete at finite index. For a single higher-rank simple group the same vanishing applies to nonuniform lattices as well.
+
+Transport $J$ back by the faithful projection. Finite generation and vanishing with trivial coefficients give finite abelianization. Kill the abelian reductive quotient by finite index. Modulo the commutator of the unipotent radical, the unipotent coordinate is a vector cocycle for the reductive action. Conjugate by a lift of a cobounding vector. Repeating on successive lower central quotients puts $J$ in a conjugate of the reductive stabilizer, contradicting properness. Thus $m<d$.
+
+\subsection{Weights and derived groups}\label{derived}
+The linear part $A_g$ of every original element satisfies $\det(I-A_g)=0$, since otherwise there is a fixed point. For \eqref{tri} the analogous identity is $\prod_j\det(I-A_j)=0$ by successive solution. It passes to the algebraic closure. A maximal complex torus cannot be covered by finitely many proper character kernels, so a constituent must have weight zero. This uses the full complex torus, including compact directions after complexification.
+
+A deep iterated commutator subgroup has dense semisimple projection by perfectness. Its closure is the stabilized algebraic derived group $H$, since taking closures commutes with forming the algebraic derived group, and the connected derived groups stabilize by dimension. This removes central characters and central actions on multiplicity spaces. In the affine setting it kills the internal triangular linear action on any contiguous string of trivial summands, and fixes an initial trivial string pointwise since its affine image is solvable. We restrict to such subgroups only in arguments using properness. In the Lie algebra of the original affine closure every nontrivial simple $S$-submodule of $\lie u$ remains in $\operatorname{Lie} H$ by bracketing with $\lie s$, as do their brackets. Evaluation of $\lie u$ on the origin surjects onto the translation column by transitivity. We shall use these facts to vary individual rows and columns.
+
+\section{The real modules and the cyclic fiber}\label{modules}
+Write $S_j,P_j$ for the real standards of $\SL_j(\R),\Sp_j(\R)$, with $j$ the vector dimension. Dual choices are implicit. Write $O_{pq}$ for the vector representation of $\SO_0(p,q)$, $B=O_{21}$, $K_3$ for the compact rotation three, $T$ for the trivial line, $C_3$ for the underlying real module of the complex standard of $\SL_3(\C)$, and $G$ for the split $G_2$ seven. We work up to finite central isogeny. A sum specifies the restricted Levi module. It prescribes neither an invariant splitting for the entire group nor a triangular order.
+
+\begin{prop}\label{list}
+Under the hypotheses $m<d$, higher real rank in at least one factor and a zero weight on $W$, the possibilities are precisely the entries of Table~\ref{inventory} at the level of these representation tests. For $m=7$ the indicated exclusions concern the affine action in dimension seven. For $m=7<n$ use Proposition~\ref{fiber} instead.
+\end{prop}
+\begin{proof}
+We give the cutoffs explicitly. In the complex Weyl dimension formula
+\[
+ \dim V_\lambda=\prod_{\alpha>0}
+ \frac{\langle\lambda+\rho,\alpha^\vee\rangle}{\langle\rho,\alpha^\vee\rangle}
+\]
+each factor is nondecreasing in each Dynkin coordinate. Here $\rho$ is the half-sum of positive roots. The fundamental dimensions in type $A$ are binomial coefficients, in type $C$ they are $\binom{2r}{i}-\binom{2r}{i-2}$, and in types $B,D$ they are the exterior dimensions up to the spin nodes, of dimensions $2^r,2^{r-1}$ respectively. The exceptional minima are $7,26,27,56,248$. Testing sums of fundamentals up to eight leaves, beyond the defining modules and their duals, the powers of the $A_1$ two, the $A_2$ symmetric squares and adjoint, the $A_3$ exterior square, the $C_2$ primitive exterior square, the $B_3$ spin, the $D_4$ half-spins and the $G_2$ seven. We use $B_2=C_2$ and $D_3=A_3$. For example the two exterior squares give orthogonal six and five by their invariant wedge pairings. The Weyl products for these cutoffs are reproduced in the finite checks.
+
+For a simple higher-rank factor acting alone on a block of real size at most seven the resulting list is
+\[
+\begin{array}{lcc}
+\toprule
+\text{real group up to local isomorphism}&\text{sizes}&d\\ \midrule
+\SL_3(\R),\ \SL_3(\C)&3,6\ \text{and}\ 6&5,\ 8\\
+\SL_4(\R),\ \SO_0(4,2)&4,6\ \text{and}\ 6&9,\ 8\\
+\SL_j(\R),\ 5\le j\le7&j&j(j+1)/2-1\\
+\Sp_4(\R),\ \Sp_6(\R)&4,5\ \text{and}\ 6&6,\ 12\\
+\SO_0(5,2),\ \SO_0(4,3),\ G_2\text{ split}&7&10,\ 12,\ 8\\
+\bottomrule
+\end{array}
+\]
+Indeed an absolutely real defining module fills the corresponding real linear, symplectic or orthogonal algebra by dimension, using descent of its invariant form when present. The symmetric square of the $A_2$ three is not self-dual, and conjugation for a unitary form exchanges it with its dual. A doubled complex constituent of total size at most seven with higher rank requires a three. The split three is already real, the unitary forms have rank at most one, and restriction of scalars gives $C_3$. For a complex simple group viewed over $\R$ the complexified factors occur in conjugate pairs. A tensor of conjugate threes already costs nine. A genuine product involving a higher-rank factor below size eight can only give $3\otimes2$, necessarily split for a real six, with $d=7$ and no zero weight. Adding a line gives equality. In size eight a doubled four and any tensor involving a two lack zero weight. Of the new simple eights only the $A_2$ adjoint has zero weight, and $d\le5$ there. In particular the vector weights $\pm e_i$ and half-spin weights $\frac12(\pm e_1\pm e_2\pm e_3\pm e_4)$ of $D_4$ exclude all triality choices, including signatures $(4,4)$ and $(5,3)$.
+
+For the complement of a higher-rank block at most five dimensions remain. A two costs at most two in symmetric dimension. A three is $S_3,B$ or $K_3$. An irreducible four has no zero weight. Apart from $S_4,P_4$ it costs at most three except for the split tensor $O_{22}$ of cost four. Indeed the two-by-two tensor preserves a symmetric form, and the other rank-one possibilities are a symmetric cube or a doubled two. A five beside $S_3$ must have zero weight and cost more than three, leaving $O_{32},O_{41}$. The fourth symmetric power of a two costs at most two. Adding independent costs now gives the table. Identifying simple factors can only decrease $d$. In the listed sums a shared factor between the two threes of type $S_3$, between the two $S_2$'s or between $S_2$ and $B$ would leave $d\le m$. Thus the relevant companions are independent. The count is on $L$, before considering any central action on multiplicities.
+
+For clarity, order the available blocks by size, allowing repetition. For a partial sum record its size $a$, the sum $b$ of the individual symmetric dimensions, and whether a zero weight and a higher-rank simple factor have appeared. Append each block no earlier in the order than the last, stopping when $a>8$. Record a sum whenever both conditions hold and $a<b$. For example $S_3+O_{22}+T$ has $b=5+4=9$ and zero weight on $T$. Replacing $O_{22}$ by a four of cost three gives only equality. For $S_2+S_3+B$ the independent value is also nine, but using the same split $\SL_2$ on $S_2$ and $B$ reduces it to seven. The resulting counts in dimensions four through eight are $1,3,4,17,22$.
+\end{proof}
+
+\clearpage
+\begingroup
+\small
+\setlength{\tabcolsep}{19pt}
+\renewcommand{\arraystretch}{0.98}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpre}{0pt}
+\begin{longtable}{clcc}
+\caption{Effective tangent modules with $m<d$. The last column gives the main exclusion.}\label{inventory}\\
+\toprule
+$m$& Levi module & $d$ & Argument\\\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename~\thetable\ (continued)}\\
+\toprule
+$m$& Levi module & $d$ & Argument\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\modulecase{4}{S_3+T}{5}{segments}
+\modulecase{5}{O_{32}}{6}{segments}
+\modulecase{5}{P_4+T}{6}{segments}
+\modulecase{5}{S_4+T}{9}{segments}
+\modulecase{6}{S_3+B}{7}{mixed}
+\modulecase{6}{S_2+S_3+T}{7}{segments}
+\modulecase{6}{S_5+T}{14}{segments}
+\modulecase{6}{S_4+2T}{9}{segments}
+\midrule
+\modulecase{7}{S_4+3T}{9}{segments}
+\modulecase{7}{S_5+2T}{14}{segments}
+\modulecase{7}{S_6+T}{20}{segments}
+\modulecase{7}{P_6+T}{12}{segments}
+\modulecase{7}{C_3+T}{8}{segments}
+\modulecase{7}{O_{42}+T}{8}{segments}
+\modulecase{7}{S_2+P_4+T}{8}{segments}
+\modulecase{7}{S_2+S_4+T}{11}{segments}
+\modulecase{7}{S_3+S_3+T}{10}{segments}
+\modulecase{7}{S_2+O_{32}}{8}{segments}
+\modulecase{7}{P_4+B}{8}{mixed}
+\modulecase{7}{S_4+B}{11}{mixed}
+\modulecase{7}{S_4+K_3}{9}{rotation}
+\modulecase{7}{O_{33}+T}{9}{six}
+\modulecase{7}{O_{52}}{10}{sevenforms}
+\modulecase{7}{O_{43}}{12}{sevenforms}
+\modulecase{7}{G}{8}{sevenforms}
+\midrule
+\modulecase{8}{S_4+4T}{9}{segments}
+\modulecase{8}{S_5+3T}{14}{segments}
+\modulecase{8}{S_6+2T}{20}{segments}
+\modulecase{8}{S_7+T}{27}{segments}
+\modulecase{8}{P_6+2T}{12}{segments}
+\modulecase{8}{S_3+S_2+S_2+T}{9}{segments}
+\modulecase{8}{S_5+S_2+T}{16}{segments}
+\modulecase{8}{S_3+O_{22}+T}{9}{segments}
+\modulecase{8}{S_3+P_4+T}{11}{segments}
+\modulecase{8}{S_3+S_4+T}{14}{segments}
+\modulecase{8}{S_3+O_{32}}{11}{segments}
+\modulecase{8}{S_2+S_4+2T}{11}{twolines}
+\modulecase{8}{S_3+S_3+2T}{10}{twolines}
+\modulecase{8}{O_{43}+T}{12}{shear}
+\modulecase{8}{O_{52}+T}{10}{shear}
+\modulecase{8}{S_5+B}{16}{mixed}
+\modulecase{8}{S_2+S_3+B}{9}{mixed}
+\modulecase{8}{S_4+B+T}{11}{lineb}
+\modulecase{8}{S_5+K_3}{14}{rotation}
+\modulecase{8}{S_3+O_{41}}{9}{rotation}
+\modulecase{8}{O_{33}+2T}{9}{ends}
+\modulecase{8}{S_4+K_3+T}{9}{ends}
+\end{longtable}
+\endgroup
+\clearpage
+
+\begin{prop}\label{fiber}
+Suppose $m=7$, $n=8$. Apart from the single active standard cases excluded in \S\ref{segments}, the quotient has the affine realization and the kernel described in Theorem~\ref{reduction}.
+\end{prop}
+\begin{proof}
+A fiber is a closed submanifold diffeomorphic to $\R$, being a one-dimensional unipotent homogeneous space. Over a fixed quotient point only finitely many elements of $\Pi$ can move the projection of a compact covering set to meet that point. Take one lift of each. The union of the corresponding translates intersects the fiber in a compact covering set for $D$. Hence $D$ acts freely, properly and cocompactly on a line and is infinite cyclic. It contains every solvable normal subgroup by \S\ref{effective}. Centralize its generator by index at most two. It commutes with the connected algebraic closure, as does its semisimple Jordan part. The latter fixes a point and therefore every point by transitivity. Thus the generator is unipotent. Its logarithm in homogeneous matrices gives the nowhere vanishing field $Nx+b$, whose flow is the algebraic closure of its integer times by polynomial dependence on time.
+
+The original module is $W+T$. Any discarded ideal would act trivially on the quotient and the one-dimensional kernel, hence everywhere by complete reducibility. Nontrivial summands are inequivalent and of multiplicity one. Thus nilpotence and equivariance make $N$ zero on them, while $b$ is invariant. For $W=S_4+3T,S_5+2T$ work directly upstairs as in \S\ref{segments}. Otherwise there are at most two trivial dimensions upstairs. If $N=0$ the quotient is by translations. If $N\ne0$, then $\rank N=1$, $N^2=0$, and $b\notin\im N$, whence $w=Nb\ne0$. Write $N=w\otimes r$ with $r(b)=1$, $r(w)=0$. The hyperplane $\ker r$ meets every orbit exactly once. For $g(x)=Ax+c$, commutation gives
+\[
+ AN=NA,\qquad Ab=b+Nc,\qquad Aw=w,\qquad rA=r .
+\]
+Consequently return to the transversal takes the constant time $-r(c)$ and is affine. The action there inherits properness and compactness from the homogeneous quotient and is faithful by torsion-freeness.
+
+More explicitly $Q(x)=x-r(x)^2w/2$ has inverse with the plus sign, and
+\[
+ QgQ^{-1}(x)=Ax+c-r(c)r(x)w-r(c)^2w/2 .
+\]
+The linear part fixes $b$ and preserves $r$. In $\ker r\oplus\R b$ we have a product with a translation by $r(c)$, equal to one for the generator. The shift image in $\R$ is finitely generated free abelian. Choose a homomorphism on it to $\Z$ taking $1$ to some $d_0\ne0$. Under the composite the preimage of $d_0\Z$ is the direct product of the kernel of the composite with $D$. This gives virtual splitting without assuming discreteness of the real shifts.
+\end{proof}
+
+\begin{example}
+For $A$ the direct sum of three copies of $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, the maps
+\[
+ (x,s,t)\longmapsto (A^k x+v,\ s+n,\ t+k+ns+n^2/2),\qquad
+ (v,n,k)\in\Z^6\times\Z^2,
+\]
+have a central generator with nontrivial linear part at $(0,1,0)$. Subtracting $s^2/2$ from $t$ removes the shear. The last two coordinates then bound $n,k$ on compact returns and the first bounds $v$. Reducing the last two coordinates and then the first gives a compact covering cube in the new coordinates. This solvable example illustrates the coordinate change alone.
+\end{example}
+
+\section{Matching orbit segments}\label{segments}
+Call a linear block hyperbolic if its eigenvalues have moduli different from one. Write $P_g,N_g$ for its expanding and contracting generalized spaces. Products act from the rightmost factor first. To contradict properness we construct escaping group elements taking bounded inputs to bounded outputs. Intermediate points need not stay bounded.
+
+\subsection{Choosing the expanding dimensions}\label{cone}
+For an algebraically dense subgroup of a semisimple group without compact factors we use Benoist's limit cone theorem~\cite{Ben}. The closure of the rays of Jordan projections has nonempty interior, is convex and is invariant under opposition for a group. The projections record the logarithms of hyperbolic parts in a positive chamber. Average an interior point with its opposite. On even split linear standards the resulting logs are balanced, half positive and half negative. On odd standards perturb each middle log to the positive side, compensating to maintain trace zero. Independent factors permit simultaneous perturbation, also for the dual choices. Avoid the remaining nonzero weight walls, including those for $O_{22}$. These strict conditions hold on an actual ray. Regular split elements have real weight eigenvalues, positive after squaring. We also use the density of real-regular elements~\cite[Theorem 4.1]{Tomanov}.
+
+Generic translates of a subspace of at least half dimension span together with it for a special linear standard. The statement holds for complex subspaces of a complex standard over $\R$ as well. The expanding Lagrangian in a split symplectic standard has complementary translates. In $O_{22}$ the expanding plane consists of two-by-two matrices with a fixed first or second tensor factor, and a generic translate in the same family is complementary. These conditions are nonvanishing of minors on conjugators of fixed subspaces.
+
+We will also impose algebraic open tests while keeping the expanding counts of a split element $a$ with positive simple spectrum off the unit circle on specified standards. Such elements with the same counts and real separated moduli are dense in the algebraic closure of the subgroup. In the ordered eigenframes take $f$ with nonzero leading principal minors in every degree. The elementary coefficients of $a^k f$ have leading terms the corresponding minors times the leading eigenvalue products to power $k$. Successive ratios in absolute value are exponentially separated. Rescaling the characteristic polynomial at each ratio leaves just two adjacent terms with a simple nonzero real root, giving real eigenvalues with logs $k$ times the original logs plus $O(1)$. The same proof with just the leading line works for a Lorentz boost by reciprocity. A polynomial vanishing on all such tails vanishes at $f$ by the reversible recurrence for matrix coefficients of powers in finite tensor representations. The eligible $f$ are dense. This argument imposes no positivity on the final eigenvalues.
+
+\subsection{One nontrivial block}
+In an affine action with one active block $E$, freeze the scalar prefix and remove internal linear shears of the suffix as in \S\ref{derived}. We obtain
+\begin{equation}\label{one}
+ (x,t)\mapsto(Ax+b,t+\ell x+c),\qquad x\in E,\quad t\in\R^a .
+\end{equation}
+If $I-A$ is invertible put $p=(I-A)^{-1}b$, $\beta=\ell p+c$. The displacement over $p$ is invariant under conjugation within \eqref{one}. For a horizontal move $x\mapsto y$ under the $k$-th power the change in $t$ is
+\begin{equation}\label{tel}
+ k\beta+\ell(A-I)^{-1}(y-x),
+\end{equation}
+by telescoping after subtracting $p$.
+
+Choose $g$ with some expansion and bounded powers on its unit-modulus part, and let $D_g$ be that part plus $P_g$. For $S_j,P_j,C_3$ use \S\ref{cone}, inverting if necessary. In $C_3$ use the split Cartan logs of the complex standard. For $O_{42}$ take a real-regular element avoiding eigenvalue one. It has two expanding lines and a definite rotating plane. Then $D_g$ is the perpendicular of a null two-plane, which can be moved to a dual plane. In all cases a conjugate $h$ can satisfy $D_g+D_h=E$ and $P_g\ne P_h$. At a common $y\in(p_g+D_g)\cap(p_h+D_h)$ both $g^{-k}$ and $h^{-k}$ take $(y,k\beta)$ to bounded sets by \eqref{tel}. The elements $h^{-k}g^k$ are distinct, since repetition gives equal positive powers. This contradiction proves the one-block affine exclusions.
+
+\subsection{A boundary value estimate}
+\begin{lemma}\label{match}
+Consider a forced recurrence $x_{i+1}=A_i x_i+b_i$ on successive intervals of long constant powers from a finite family of hyperbolic maps. Assume $P_g+N_h$ is the whole block at every transition $g,h$. There is a linear choice of trajectory with maximum norm bounded by a constant times $\max_i\norm{b_i}$, uniformly in the number of intervals. For a fixed number of intervals of comparable lengths, forcing bounded polynomially in one plus the distance to the nearer outer endpoint admits a solution with the same kind of bound.
+\end{lemma}
+\begin{proof}
+On each interval prescribe the incoming contracting and outgoing expanding coordinates. Propagate the former forward and the latter backward. The kernels are bounded by $Ce^{-c|i-j|}$, decreasing $c$ to absorb Jordan factors. At the two outer ends set the prescribed data to zero. At a junction the equation on the unknown adjacent data is the difference map $P_g\oplus N_h\to E$ plus contributions from the far ends with coefficients $O(e^{-ck})$ for minimum length $k$. Choose fixed right inverses for the differences. Restricted to their images the system is invertible by the geometric series for $k$ large, uniformly in maximum and sum norms since each row and column has boundedly many neighboring blocks. A fixed insertion with linear part $D$ is allowed when $DP_g+N_h=E$, absorbing its forcing at the junction.
+
+In the polynomial case junction values grow at most polynomially in total length. They decay exponentially toward the two outer ends, which are a comparable length away. For the propagated forcing use $(1+d+j)^a\le(1+d)^a(1+j)^a$ and sum against an exponential in $j$. This also proves the bound through the interior.
+\end{proof}
+
+For preceding hyperbolic coordinates of \eqref{tri}, each interval has a unique fixed point obtained by successive solution. The bounded paths of Lemma~\ref{match} differ from these points by
+\begin{equation}\label{expdecay}
+ C(e^{-cd_1}+e^{-cd_2})
+\end{equation}
+in norm at most, where $d_1,d_2$ are distances to the interval ends. Indeed subtract the fixed solutions, use Lipschitz continuity on the bounded range and convolve the preceding estimate, decreasing $c$. In particular replacing a forcing by its fixed-base value costs $O(1)$ in any partial sum on that interval.
+
+\begin{lemma}\label{junction}
+Suppose $g,h$ in \eqref{tri} have hyperbolic diagonal blocks satisfying $P_g+N_h=E$ except in one block with simple eigenvalue one and otherwise hyperbolic spectrum. In that block take fixed vectors $v_g,v_h$ and suppose
+\begin{equation}\label{normal}
+ E=P_g\oplus\R v\oplus N_h,\qquad v-v_g\in P_g,\quad v-v_h\in N_h .
+\end{equation}
+Let $\alpha_g,\alpha_h$ be the increments on the fixed vectors over the preceding fixed coordinates. If they have opposite signs and no positive powers of the elements are inverse, properness fails.
+\end{lemma}
+\begin{proof}
+Take strictly increasing comparable $m,n$ with $m\alpha_g+n\alpha_h=O(1)$ by rounding. Follow $g^m$ and then $h^n$. In the exceptional block propagate the left contracting and right expanding components from zero at the outer ends. Their junction prescriptions have a bounded common solution by \eqref{normal}. Add $m\alpha_g v$ there. The two neutral components at the junction are now $m\alpha_g+O(1)$ and $-n\alpha_h+O(1)$, so their sums back to the outer ends give bounded data by \eqref{expdecay}. The added hyperbolic terms decay exponentially away from the junction. Hence this path has polynomial growth in distance from the nearer outer end. This persists in all later blocks by Lemma~\ref{match} and polynomiality. The products $h^n g^m$ are distinct by hypothesis.
+\end{proof}
+
+For an identity block the proof works verbatim for vector increments with bounded $m\alpha_g+n\alpha_h$, using the whole block as neutral space. A zero increment when all other blocks are hyperbolic would allow successive solution of the fixed equations. Conjugation transports the unique preceding fixed point and preserves the increment on an identity block. Take $h$ a generic conjugate of $g^{-1}$ with $g$ chosen as in \S\ref{cone}, requiring different expanding spaces for $g$ and the conjugate of $g$ in at least one factor. This excludes all single-$T$ rows with split hyperbolic standards, including $O_{22}$ as a companion and the polynomial cases.
+
+For $m=6$, $W=S_4+2T$, a polynomial suffix of two lines could itself have variable shear. Return to the original affine action. The tangent kernel of dimension at most two is trivial on the lifted $\SL_4$. A discarded semisimple ideal can only be a split $\lie{sl}_2$ acting on a two-dimensional kernel. In its absence use \eqref{one} upstairs. In its presence use the $S_2+S_4+2T$ argument in \S\ref{twolines}, which needs no faithful discrete projection.
+
+\subsection{The orthogonal sign}\label{sign}
+In signature $(q+1,q)$ orient each maximal null plane by projection to an oriented negative $q$-space. Denote its oriented Euclidean unit volume by $\xi_P$. For transverse planes define the unit spacelike normal $\nu(P,F)$ by
+\begin{equation}\label{orient}
+ \vol(a\wedge\xi_P\wedge\xi_F)
+ =|Q_q(\xi_P,\xi_F)|\,Q(a,\nu(P,F)),
+\end{equation}
+where $Q$ is the form and $Q_q$ its determinant pairing. The identity follows in dual null bases completed by a unit normal, using the Gram determinant. The identity component preserves the orientations. Swapping the planes multiplies the normal by $(-1)^q$. For fixed $P$ its class modulo $P$ is independent of $F$. Indeed in the transverse Witt chart the middle row and skew part are free, while isotropy determines the symmetric part as minus half the Gram matrix of the row. The chart is connected and there are only two unit classes in $P^\perp/P$. The same holds at fixed $F$. Thus $\nu(P_g,N_h)$ satisfies \eqref{normal} for the individual normals. The middle eigenvalue is one by determinant and reciprocity. The signed increment is invariant under conjugation and changes by $(-1)^{q+1}$ on inversion, also over the preceding fixed coordinates.
+
+For $q=2$ use $g$ and an inverse conjugate with transverse planes. Two Witt exchanges are available in the identity component. Choose the independent $S_2$ or $S_3$, if present, with at least half expanding. Lemma~\ref{junction} excludes every $O_{32}$ row. For $q=1,3$ inversion preserves the sign. These cases require additional arguments.
+
+\section{Two interlaced scalar lines}\label{twolines}
+\begin{prop}\label{two}
+The affine actions with Levi modules $S_2+S_4+2T$ and $S_3+S_3+2T$ are impossible.
+\end{prop}
+\begin{proof}
+Freeze an initial scalar and use \S\ref{segments} if possible. For consecutive scalars kill their internal shear on a derived subgroup and use the vector version of Lemma~\ref{junction} with equal lengths. This leaves the order $E,T,F,T$ with $E,F$ the two standards in either order. Write the action, after removing characters, as
+\[
+\begin{aligned}
+ x'&=Ax+a,& t'&=t+\ell x+b,\\
+ y'&=Cy+ct+Mx+d,& z'&=z+ry+st+qx+e .
+\end{aligned}
+\]
+If $\ell$ vanishes we can freeze $t$ after another commutator. If $c$ or $r$ vanishes we may interchange adjacent blocks to put the scalars together.
+
+For hyperbolic $A,C$ let
+\[
+ p=(I-A)^{-1}a,\quad X=x-p,\quad \la=\ell(A-I)^{-1},
+ \quad T_0=t-\la X,\quad v=(I-C)^{-1}c .
+\]
+Set $Y=y-vT_0-y_0$ with $y_0$ chosen to remove the constant. Adding a linear function of $X,Y$ to $z$ then gives
+\begin{equation}\label{scalarform}
+\begin{aligned}
+ X'&=AX,&T_0'&=T_0+\beta,& \beta&=\ell p+b,\\
+ Y'&=CY+M_0X,& Z'&=Z+\delta T_0+\epsilon,&\delta&=s+rv .
+\end{aligned}
+\end{equation}
+Indeed the combined hyperbolic matrix has no eigenvalue one. Both $\beta$ and $\delta$ are rational, invariant under triangular conjugation with unit scalar diagonals, and negated on inversion. For $\delta$ restrict the linear part to its generalized one-space, where the intertwiner is a unit triangular two-by-two matrix and commutes with the shear.
+
+\paragraph{Independent variations.}
+Use the reductive splitting and $H$ of \S\ref{derived}. On projection to $(x,t)$ the Lie algebra pairs $(a,\ell)$ surject separately to $E,E^*$ by transitivity and the nonzero row. They give either the full sum or a graph of an equivariant isomorphism. In the graph case the standard must be a two, and the invariant pairing is alternating. Thus the bracket $\ell_1a_2-\ell_2a_1$ can always produce a nonzero $t$-translation. Likewise the pair $(c,r)$ produces a nonzero shear $t\to z$ in the linear subquotient on $(t,y,z)$. Take the brackets in the isotypic components supported on the respective simple factors. The first acts trivially in that linear subquotient and the second acts trivially on $(x,t)$. Their exponentials therefore vary $\beta,\delta$ independently for fixed $A,C$. Additional entries in the last translation column are immaterial. These variations belong to $H$ by \S\ref{derived}. In particular one can avoid zero and any prescribed ratio by the density observation in \S\ref{cone}.
+
+\paragraph{The even standards.}
+Choose $g,h$ balanced on both standards with opposite $\beta$ and distinct $\delta/\beta$, using inversion if needed. By generic conjugation make the expanding and following contracting spaces complementary for both transitions in both standards. Take successive powers $g^m,h^n,g^m$ with $2m\beta_g+n\beta_h=O(1)$. Solve $x$ by Lemma~\ref{match}. For initial $t_0$, the scalar path is $t_0+b_i+O(1)$, where $b_0=0$ and $b_{i+1}-b_i=\beta_i$ is the successive slope. The error is independent of $t_0$ by \eqref{expdecay}. Solve $y$ by the same lemma. For bounded $t_0$ the outer endpoints are bounded, the junction values $O(m)$, and the entire derivative with respect to $t_0$ bounded because its forcing is bounded.
+
+Write $l=2m+n$. Both $\beta_i$ and $\delta_i$ read the same forwards and backwards, so
+\begin{equation}\label{pal}
+ 2\sum_{i=0}^{l-1}\delta_i b_i
+ =b_l\sum_{i=0}^{l-1}\delta_i-\sum_{i=0}^{l-1}\delta_i\beta_i=O(m).
+\end{equation}
+Changing the frames of \eqref{scalarform} costs $O(m)$ at the junctions and $O(1)$ in the derivative. Thus the total $z$-increment at $t_0=0$ is $O(m)$ and its derivative is $2m\delta_g+n\delta_h+O(1)$, of magnitude at least a positive multiple of $m$. Affine dependence gives a bounded $t_0$ canceling it exactly. The products escape on $E$. Indeed projection along the next contracting space is bounded below on unit vectors in a narrow cone about the preceding expanding space. A long next power expands those vectors exponentially and sends them into the next cone. This argument applies to any fixed finite family with these transitions.
+
+\paragraph{Two threes.}
+Choose $g$ with two expanding dimensions on each standard and $\delta\ne0$. Take a conjugate $h$ with distinct expanding planes on both standards. In the first require $\la_g-\la_h$ nonzero on their common line. After positioning the planes one can add any row to the slope by a conjugator with identity first diagonal, by the $E^*$ projection above. These are nonempty algebraic open tests on the conjugator.
+
+Choose a joint point with $x=x_0\in(p_g+P_g)\cap(p_h+P_h)$ in the first standard and $t=m\beta$. In both frames require $(X,Y)$ to lie in the combined expanding space of \eqref{scalarform}. This space projects onto the expanding plane of $A$ with kernel the expanding plane of $C$, by exactness of the generalized spectral splitting. Thus the two conditions on $y$ prescribe it modulo two spanning planes. A fixed right inverse gives $y=my_1+y_2(x_0)$ with $y_1$ constant and $y_2$ affine, since the only $m$-term in the offsets comes from $vT_0$. For fixed $x_0$ the two negative $m$-th powers contract these combined vectors of size $O(1+m)$, and $T_0-m\beta$ is bounded.
+
+In a frame $Z=z+L(x,t,y)$ the required $z$ for terminal $Z=0$ under the negative power is
+\[
+ m\delta T_0-\delta\beta m(m+1)/2+m\epsilon-L(x,t,y).
+\]
+The difference between the two prescriptions has no quadratic term. Its linear coefficient is affine in $x_0$, with nonzero slope $-\delta(\la_g-\la_h)$ along the common line. Fix $x_0$ to kill it. The prescriptions now differ by $O(1)$, so both outputs are bounded for one choice of $z$. The distinct expanding planes give distinct difference products, contradicting properness.
+\end{proof}
+
+\section{A line over an orthogonal seven}\label{shear}
+Projecting a proper action through a shear calls for a test on both ends of an orbit. We give the test also for use with a Lorentz block below.
+
+\begin{lemma}\label{both}
+Suppose on $V\oplus\R$ the maps are
+\[
+  g(x,t)=(b_g x,\chi_g(t+\ell_g x+d_g)),\qquad \chi_g>0,
+\]
+with $b_g$ affine. Suppose the graphs of $b_{g_i}$ contain bounded pairs. Invert a subsequence if necessary to have $\chi_i\ge1$, and pass to a limit affine plane with direction $R\subset V\oplus V$ by taking limits of bounded basepoints and direction spaces. Let $U,U'$ be the two projections of $R$. For a family of fixed insertions $a$ with $\chi_a=1$ and horizontal linear part $A$, assume
+\begin{enumerate}
+\item $U'+AU'=V$ and $U+AU=V$.
+\item the differences $(x,X)-(y,Y)$ of pairs in $R$ satisfying $Y=AX$ or $y=Ax$, over these insertions, span $R$.
+\item both sequences $g_i^{-1}ag_i$ and $g_iag_i^{-1}$ escape every finite set for each insertion.
+\end{enumerate}
+Then some such conjugates have bounded input and output pairs in $V\oplus\R$.
+\end{lemma}
+\begin{proof}
+On two copies of the actual graphs solve $Y=b_a X$ or $y=b_a x$. After subtracting bounded basepoints these linear systems converge in orthonormal frames to surjections by (1). They have uniformly bounded right inverses and their kernels converge. For the output match the final scalar starting at zero is
+\begin{equation}\label{bothoutputs}
+ \ell_i(x-y)+(\ell_a X+d_a)/\chi_i .
+\end{equation}
+For the input match the final scalar divided by $\chi_i$ is
+\begin{equation}\label{bothinputs}
+ \ell_i(y-x)+\ell_a x+d_a .
+\end{equation}
+In particular $d_i$ cancels. Restrict $(x,X)\mapsto\ell_i x$ to the graph directions with product norm. If these norms stay bounded, a bounded output match suffices. Otherwise divide by the norms tending to infinity and take a limiting unit functional on $R$. By (2) some homogeneous match has nonzero difference under it. Lift the match convergently in the kernels. In the corresponding normalized equation \eqref{bothoutputs} or \eqref{bothinputs} the constant at a bounded affine solution stays bounded and the slope along the lift stays away from zero. A bounded multiple of that lift sets the scalar exactly to zero.
+\end{proof}
+
+In checking (2), put $N=\{x:(x,0)\in R\}$, $P=\{X:(0,X)\in R\}$. Output matches with zero outputs give $(N,0)$, and input matches give $(0,P)$. It remains to span the common quotient $U/N\simeq U'/P$.
+
+\begin{prop}\label{orthline}
+Neither $O_{43}+T$ nor $O_{52}+T$ is possible at $m=8$.
+\end{prop}
+\begin{proof}
+Write $W$ for the orthogonal module, $r_g L_g$ for its diagonal with $L_g\in\SO_0(p,q)$, and $\chi_g$ for the line character, both characters positive. At least one character is trivial by the full torus test. Indeed the only orthogonal weight trivial on the semisimple torus has central character $r$.
+
+If the line comes first, on a deep normal derived subgroup $\Delta$ it is fixed pointwise and the other coordinate transforms by $x\mapsto L_gx+tc_g+u_g$. For simple eigenvalue one we must have $\operatorname{adj}(I-L_g)c_g=0$, since a nonzero axial projection would allow a fixed point by choosing $t$. The identity passes to the closure of $(L_g,c_g)$ by density on this open set. Its vector kernel cannot be the whole irreducible $W$ and so is zero. The closure is reductive because its unipotent radical projects trivially. A fixed point for this affine action of the $c_g$ allows a change of $x$ by a fixed vector times $t$ killing $c$ on $\Delta$. By normality the off-diagonal column of any group element would then be fixed by the conjugated projection of $\Delta$, hence vanishes. We have a product action.
+
+If $r$ is nontrivial take an element with $r>1$, so $\chi=1$. Multiply on the left by elements of $\Delta$ to arrange $q$ expanding and $q$ contracting orthogonal moduli above $r$ and below $1/r$, respectively. Indeed take high powers of a regular element with strictly separated positive logs, followed by a generic insertion times the given element. In exterior degrees $1,\ldots,q$ each normalized leading operator has rank one with nonzero trace by genericity of the insertion. Differences of consecutive leading logs tend to infinity. The residual orthogonal space is definite. Thus the scaled expanding space is the perpendicular of a null $q$-plane. It spans with a generic translate by opposition. Apply \eqref{tel} with conjugators from $\Delta$, also in the product order. This excludes $r\ne1$.
+
+If the horizontal action of the abstract group were proper, its cohomological dimension would be at most seven. Take an escaping sequence with bounded horizontal pairs. Its orthogonal linear parts escape by faithful discrete projection in \S\ref{effective}. In compact Cartan frames passing to limits, let $j\ge1$ singular values diverge and the remaining large ones stay bounded. The limiting graph has pure inputs $N$, pure outputs $P$ and the graph of an isometry between middle spaces of signature $(p-j,q-j)$, as seen on each diagonal pair $s,1/s$. Here $U=N^\perp$, $U'=P^\perp$ for the invariant form.
+
+For insertions from $\Delta$ require nonsingular pairing of $P,AP$ and of $N,AN$. These open conditions give (1) of Lemma~\ref{both}. To compute the middle map of an output match, add to a representative in $P^\perp$ the unique vector of $P$ putting its $A$-image in $P^\perp$, and take the class of that image. This gives a rational isometry on $P^\perp/P$. In a Witt basis interchange the $j$ null pairs and act on the middle by any isometry of determinant $(-1)^j$. This lies in the algebraic special orthogonal group. The ranges of identity minus these middle maps span when the middle has dimension at least three, since a common annihilator would be invariant under the connected middle group. In dimension one $j=3$ and the map is $-1$. Density transfers the spanning test to the allowed insertions, including simultaneous input transversality. Both conjugates escape. An expanding singular vector goes to a large multiple in a direction tending into $P$, then has a component bounded below relative to that multiple in the inverse-expanding directions by the nonsingular pairing. Apply the same argument to $N$ in reverse. Lemma~\ref{both} now contradicts properness, also for the product order. Here the faithfulness at $m=8$ is essential to obtain $j\ge1$.
+\end{proof}
+
+\section{Lorentz factors and simultaneous spectra}\label{mixed}
+The mixed Lorentz rows are $S_3+B$, $S_4+B$, $P_4+B$, $S_5+B$, $S_2+S_3+B$ and $S_4+B+T$. The first may be polynomial. In this section we also prepare for the rank-one factor of $S_3+O_{41}$.
+
+\subsection{Discrete and dense projections}
+The ordinary closure of the Lorentz projection is discrete or the full identity component, since its Lie algebra is an ideal by algebraic density. In the discrete case the kernel projects algebraically densely on all companions. Its closure there is normal. With a single simple companion a finite image would imply $m\le2$ for $B$, or $m\le4$ for $O_{41}$, by \eqref{dimension} and the discrete faithful product representation. With two companions a missing factor would give $m\le2+5$ by the extension inequality for cohomological dimension, since the kernel projects discretely to the remaining factor up to finite centers. One may take torsion-free finite-index subgroups of the finitely generated projections first. All these bounds are too small.
+
+On a deep derived subgroup of the kernel the Lorentz block is trivial on the diagonal. For one affine companion use \eqref{one}, treating the other coordinates as trivial. With two companions the three Lorentz coordinates are a single identity block, so use the vector form of Lemma~\ref{junction}. For polynomial $S_3+B$ freeze $B$ if first and solve in $S_3$. If last, $B$ changes by addition of a vector polynomial in $S_3$ and the same vector argument applies.
+
+Hence we can assume ordinary density. This persists under commutation by perfectness. We will use the following local consequence. The preimage of every nonempty open set in the connected projection is Zariski dense in the whole algebraic closure. Indeed take a minimal algebraic closure of preimages of identity neighborhoods by Noetherianity. Shrinking to a symmetric neighborhood with square in the first shows this minimum is a subgroup. The small elements generate the dense image by subdividing paths and approximating the subdivision points, and the preimage contains the kernel. Translation gives the assertion. This also applies to the compact $\SO(3)$ projections below, which are ordinarily dense by algebraic density and the classification of closed subgroups of $\SO(3)$.
+
+\subsection{Elliptic selection}
+Ordinary density supplies a rotation, but alone gives no prescribed expanding count in the other factors. We prove the simultaneous assertion for the companions needed here.
+
+\begin{lemma}\label{elliptic}
+For ordinary dense projection on $B$, an algebraically dense set of elements of the derived subgroup is elliptic and nonidentity there and has real eigenvalues with distinct moduli off the unit circle in every companion standard. In even dimension we may require equal expanding and contracting dimensions.
+\end{lemma}
+\begin{proof}
+Lift $B$ to $\SL_2(\R)$ by full inverse image. Choose $w_0$ elliptic of infinite order there with simple complex spectra on the companions by local density. Only finitely many torsion eigenvalues need be avoided. Indeed all original entries and changes of frame lie in a finitely generated field over $\Q$. It is finite over a purely transcendental field, over which roots of unity retain their rational degrees. Bounded matrix degree thus bounds their orders, and lifting doubles orders at most.
+
+In suitable frames each companion of $w_0$ is a positive dilation times a commuting orthogonal matrix, the dilation scalar on equal-modulus spaces. Include the elliptic rotation in the compact parts. The identity torus of the closure of simultaneous powers projects onto the rotation circle. By the integral character lattice choose a circle in it of nonzero degree $j$ there. Its matrices $R(z)$ are Laurent polynomials for $|z|=1$ in fixed complex bases. Every point is approached by arbitrarily large positive powers.
+
+Take a conjugate $f$ of a simultaneous positive split regular element. In the covering two-space let $\la>1$ be its largest eigenvalue with leading pair $v,\xi$, $\xi v=1$. For $w_0^k f^l$ at a compact phase limit the coefficient of $\la^l$ in the trace is
+\[
+ c(z)=\xi R_B(z)v=\cos(j\theta)+a\sin(j\theta),\qquad z=e^{i\theta}.
+\]
+Its nonzero Laurent roots are simple and on the circle. In companion exterior degree $d$ let $\rho_d,\sigma_d$ be the maximum modulus products for $w_0,f$ and let $D_d$ project onto the whole maximal-modulus space of $\bigwedge^d w_0$. With leading pair $v_d,\xi_d$ for $f$ the analogous coefficient after division by $\rho_d^k\sigma_d^l$ is
+\[
+ C_d(z)=\xi_d D_d(\textstyle\bigwedge^d R(z))v_d .
+\]
+Choose the conjugator so that all $C_d$ are nonzero at every root of $c$. This is an algebraic open condition by resultants after clearing Laurent powers, since the extreme coefficients of $z^{|j|}c$ are nonzero. To see nonemptiness hold the covering frame fixed. At any root the tested real operator is nonzero and sends decomposable wedges to decomposable wedges or zero, by taking a normalized limit of exterior powers. A decomposable input with nonzero image and a decomposable dual nonzero on both give a possible special linear leading pair after normalization.
+
+For $P_4$ only degrees one and two are needed, by reciprocity. In degree two use Lagrangian planes. Here is the extra nonvanishing detail. The decomposition of the symplectic $w_0$ into dilations and phases preserves the symplectic form in each factor, by reciprocal pairing of eigenspaces. In a symplectic basis adapted to the ordered dilation spaces, take all expanding directions and complete by a Lagrangian in the unit space. This gives a Lagrangian volume in the maximum space. The phase preserves that space and the Lagrangian condition. Choose an opposite Lagrangian transverse to both planes, possible by the open dense transverse charts. These two choices give the leading plane and the kernel plane of its dual projector in a symplectic eigenframe. In degree one any nonzero vector and dual pairing to one are realizable by completing a symplectic pair. Independence of the factors and irreducibility give all the tests simultaneously in the dense group.
+
+Fix a root. First take $l$ large, then $k$ large with compact phases near it. The limiting covering trace for fixed $l$ is $O(\la^{-l})$, hence has absolute value below two. The companion elementary coefficients in absolute value are comparable to $\rho_d^k\sigma_d^l$, with uniform positive comparison constants for these successive choices. The logs of $\rho_d$ are concave in $d$, those of $\sigma_d$ strictly concave. Consecutive ratios thus separate by arbitrarily large factors. The two-term rescaling of \S\ref{cone} gives real separated moduli. Vary the phase on a sufficiently small arc for the fixed $l$ to avoid all torsion traces, since the trace is nonconstant. Call the resulting element $b$.
+
+For a generic $t$ with covering projection near identity take
+\[
+ b^m t b^{-n}t^{-1},\qquad n=m+j_0 .
+\]
+Choose a limiting rotation of $b^m$ whose square is strictly elliptic, and choose the fixed $j_0$ by irrational rotation so that $b^{-n}$ approaches a rotation sufficiently close to the same one. The product stays elliptic. In every companion exterior degree impose both nonzero transition coefficients between the leading and reverse leading spaces. These are ordinary complementary-plane tests, also for opposite isotropic flags in the symplectic case. Local density gives such $t$. The leading rank-one products in the exterior traces give ordered log moduli
+\[
+ m a_i-n a_{s+1-i}+O(1)
+\]
+for size $s$ and ordered logs $a_i$ of $b$. The gaps diverge, and all except possibly the odd middle are far from zero. Even blocks are balanced.
+
+Finally fix such an element $u$. Take $f$ over an open neighborhood of its elliptic projection with nonvanishing leading companion minors. For all large $k$ with $u^k$ returning sufficiently near identity on the covering factor, $u^k f$ retains ellipticity, separated real moduli and even balance. Take multiples of a fixed integer making the cyclic algebraic closure of the corresponding power connected. Return times among these multiples have bounded gaps by compactness. Finitely many translates of the closure of every return tail therefore cover the connected cyclic closure, so the tail is algebraically dense there by irreducibility. Its closure contains identity. For each eligible $f$ the product family thus has $f$ in its closure. Local density finishes the proof, since eigenvalues $\pm1$ on odd blocks can now be excluded algebraically.
+\end{proof}
+
+\subsection{Producing opposite drifts}
+First leave out $T$, or work on the prefix through $B$ when $T$ is later. Choose $w$ as in Lemma~\ref{elliptic}. The projection $u$ of its $B$-increment to the rotation axis over the preceding fixed coordinates is nonzero by freeness when only hyperbolic blocks remain. With $T$ later impose this algebraically by the adjugate of $I-R_w$, where $R$ denotes the Lorentz diagonal. The preceding fixed point is rational on the open locus. The $B$-isotypic part of the unipotent Lie algebra gives an arbitrary translation on the $B$ prefix by transitivity. It cannot contribute to an independent earlier $E$ column or to $\operatorname{Hom}(E,B)$ and survives by \S\ref{derived}. Thus the test is nonempty.
+
+Let $R_w^k\to I$ along positive powers tending to infinity. Choose $f$ hyperbolic on $B$ with $Q(u,\nu_f)\ne0$ for its normal from \eqref{orient}. Require that for both $f$ and $f^{-1}$ every companion diagonal $D$ have invertible expanding principal block $D_{PP}$ in the splitting of $w$. A generic conjugate of a split regular element suffices by irreducibility on $B$ and alignment of the eigenframes on each companion, using paired Lagrangians for $P_4$. For $A$ the companion of $w$,
+\[
+ \frac{\det(zI-DA^k)}{\det(A^k|_P)}
+ \ \longrightarrow\ (-1)^{\dim P}\det(D_{PP})z^{\dim N}
+ \qquad (|z|=1)
+\]
+uniformly by factoring the expanding columns. The winding number gives the same hyperbolic counts for $f^{\pm1}w^k$.
+
+For each earlier block close the $w^k$ segment by $f^{\pm1}$ at the product fixed point. Relative to the $w$ fixed point the first block has endpoints $A^{-k}\xi+\eta,\ \xi+A^k\eta$ with $\xi\in P,\eta\in N$. The limiting closing operator $\eta-D\xi$ is invertible by the principal minor. This gives bounded parameters and \eqref{expdecay}. In each next block the forcing deviations from the preceding ones give bounded endpoint corrections by convolution and the same invertible closing operator. Hence \eqref{expdecay} holds also there, including for polynomial forcing. The accumulated Lorentz translation before the last map is $ku+O(1)$ by summability and the bounded off-axis rotation sums. The two Lorentz parts approach $R_f,R_f^{-1}$ and their normals are opposite in the limit. The signed drifts are therefore
+\[
+ kQ(u,\nu_f)+o(k),\qquad -kQ(u,\nu_f)+o(k).
+\]
+Fix two elements with these opposite signs. If there is no extra line, invert either as needed to give at least half expanding for the first and at least half contracting for the second in the odd companion. There is at most one such companion. Even ones are balanced. Inversion preserves the Lorentz sign. Generic conjugation gives spanning on the companions and distinct Lorentz rays at the junction, excluding inverse powers. Lemma~\ref{junction} gives the contradiction.
+
+\section{A four, a Lorentz three and a line}\label{lineb}
+Put $E=S_4$. We are left with the dense case of $E+B+T$. If $T$ comes first freeze it. In order $E,T,B$ a zero row $E\to T$ also allows freezing $T$ on a derived subgroup. A zero column $T\to B$ allows moving $T$ last.
+
+\subsection{The order with both arrows}
+Choose $g$ balanced on $E$, hyperbolic on $B$, with $t$-increment $\beta\ne0$ at the $E$ fixed point and with nonzero signed component $\delta$ of the $T\to B$ column on the Lorentz axis. The first test follows from the $E,E^*$ bracket in Proposition~\ref{two}, the second from surjection onto the column by irreducibility. Nonvanishing is algebraic by the adjugate test, so \S\ref{cone} applies. Conjugation preserves both coefficients, since changing a lift adds a vector in $\im(I-R_g)$ to the column after transport. Inversion negates $\beta$ and preserves $\delta$, as both the column after inverse transport and the normal change sign.
+
+Take $g^m,h^{2m},g^m$ in chronological order, $h$ a generic conjugate of $g^{-1}$, with complementary $E$ transitions and distinct Lorentz rays at both joins. Solve $E$ and then $t$ as in \eqref{pal}. In $B$ the forcing is now known. Its neutral increment on each interval is $\delta\sum t_i+O(m)$ with the error independent of $t_0$. Prescribe contracting start and expanding end data on each interval and fix the outer contracting start, outer expanding end and initial neutral value to zero. At a junction project along the preceding expanding and following contracting rays to the common normal. By \eqref{normal} both individual normals have coefficient one. This determines the next neutral start from the preceding terminal value and the forced hyperbolic endpoints, up to the exponentially small contributions from the far-end data. The other two equations determine the adjacent expanding and contracting data.
+
+Omitting the far-end coefficients gives a triangular system with fixed bounded inverse. Restoring them changes it by $O(e^{-cm})$ since neutral increments are prescribed. For bounded $t_0$ the right sides are $O(m^2)$ and their derivatives $O(m)$, so these far-end errors are $o(1)$ also after differentiation. The forced hyperbolic data at joins are $O(m)$ with derivatives $O(1)$ by convolution. Consequently \eqref{pal} gives final neutral value $O(m)$ at zero and derivative $4m\delta+O(1)$. A bounded choice of $t_0$ makes it zero. The other outer data are bounded by exponential propagation, since the scalar path grows at most linearly from either end. Expansion on $E$ gives escape.
+
+\subsection{The Lorentz block before the line}
+Take $g,h$ of opposite signs from \S\ref{mixed}, balanced on $E$, with transverse transitions. Let $w_i=h^n g^m$ with comparable increasing lengths and bounded $m\alpha_g+n\alpha_h$. The prefix $V$ before $T$ is $B$ or the sum of $B,E$ in either order. Its graphs have bounded pairs by Lemma~\ref{junction}. We check the hypotheses of Lemma~\ref{both}.
+
+In $V$ the individual expanding and contracting spaces have common dimension $p=1$ or $3$, with one simple fixed direction. In order $E,B$ these spaces project to the $E$ planes with kernel the corresponding $B$ ray and the fixed vectors lie in $B$. In order $B,E$ they project to the rays with complementary $E$ planes as kernels, by exactness of spectral splitting. In the latter order adjust the $E$ component of the common normal lift by those two planes. This gives \eqref{normal} in $V$ in all cases. The limiting direction graph is
+\[
+ (N_g,0)\oplus(0,P_h)\oplus\R(v_g,v_h).
+\]
+Indeed prescribe the homogeneous incoming contracting, outgoing expanding and initial neutral coordinates. The junction equations with the final neutral also unknown have invertible limit by \eqref{normal}. The incoming expanding and outgoing contracting components tend to zero and the neutral values agree in the limit. These are $2p+1$ independent directions. Inverting the sequence simply exchanges the two ends.
+
+For an output match with a generic insertion $a$, impose distinct $B$ rays $P,R_aP$ and complementary $E$ planes when present. This gives surjectivity and middle map $-1$. In order $E,B$ the matching $E$ variable is zero by complementarity. In order $B,E$ one first matches in $B$ and then solves the $E$ equations by complementarity. On $B$ the claim follows since $R_a$ takes $\nu(P,R_a^{-1}P)$ to $\nu(R_a P,P)$, whose class modulo $P$ is the negative of the initial class. Input matching works with the contracting ray. Thus the differences span. Both conjugates escape on $B$ alone. The normalized product and inverse have rank-one limits with images the final expanding and initial contracting rays, respectively, by the nonzero junction pairing. Moving the relevant ray off itself makes the normalized conjugation product nonzero.
+
+When $E$ follows $T$, impose $E$ complementarity also across each insertion, possible for half-dimensional planes. Along either half of the resulting conjugate the $B$ endpoints are bounded by the matching construction. The same invertible junction system with constant forcing shows at most polynomial growth from the outer ends, since neutral increments grow linearly and junction contributions decay exponentially. Sum the $t$ increments from the nearer outer end, using the bounded ultimate scalar values and affine dependence on $B$. This increases the polynomial degree by at most one. Near the insertion the distance to the outer ends is comparable to total length. Lemma~\ref{match} therefore lifts the selected endpoints through $E$. Lemma~\ref{both} contradicts properness in every order.
+
+\section{Controlling a rotating three-space}\label{rotation}
+The compact three and the positive middle of a Lorentz five have a common feature. By conjugation one can turn the axial translation toward the origin. For a Lorentz five the expanding coordinate must be controlled at the same time.
+
+\begin{prop}
+The pairs $(E,B_0)=(S_4,K_3),(S_5,K_3),(S_3,O_{41})$ cannot occur in the affine rows of Table~\ref{inventory}.
+\end{prop}
+\begin{proof}
+Use \S\ref{mixed} to assume ordinary density on $B_0$. Choose $a$ hyperbolic on $E$ with a nonidentity rotation on a positive three-space $Z$ in $B_0$, having a simple fixed axis. In the Lorentz case take the open set of boosts with nontrivial twist and avoid eigenvalues $\pm1$ on $S_3$ by local density. A nonreal unit pair would force the third eigenvalue one. In the compact cases impose the rotation by the spectral density argument of \S\ref{cone}.
+
+If $E$ comes first use the combined expanding, contracting and bounded spectral spaces $P,N,Z$ on the whole space. The middle space lies in $B_0$. If $B_0$ comes first work on that block alone for now. In either case choose an affine center $p$ to leave only a translation $b$ along the axis. It is nonzero by freeness, as a later $E$ equation could be solved.
+
+Choose finitely many conjugates $a_i$. In the Lorentz case take the conjugators on $B_0$ arbitrarily close to rotations fixing both null rays individually. Identify their middle spaces with a common Euclidean three-space using orthonormal frames continuous near the original middle. The transported vectors can be made close to the four vertices of a regular tetrahedron centered at zero. Thus for every $z$ one can choose $j$ with
+\[
+ z\cdot b_j\le-c\norm z,\qquad \norm{b_j}=b_*>0 ,
+\]
+with $c>0$ uniform under small perturbations. Require each $E$ expanding space complementary to every $E$ contracting space by local density applied to the tuple. Transversality of the opposite Lorentz rays persists. Hence on the space being treated
+\[
+ P_i\oplus N_j\oplus Z_j=V
+\]
+for all ordered pairs. Correcting a vector in $Z_i$ along $P_i$ to eliminate its $P_j$ component and reading its $Z_j$ component gives a map within $\eta$ of identity for arbitrarily small prescribed $\eta$. In the $E$-first case the correction has zero $E$ projection by complementarity, so only the $B_0$ frames affect this estimate. For a compact block the transfer is identity.
+
+After successive powers of a common large length $k$ ending in $i$, retain an affine family of reachable points
+\[
+ p_i+u+L u+n+z,\qquad u\in P_i,\quad
+ L:P_i\longrightarrow N_i+Z_i,\quad n\in N_i,\quad z\in Z_i .
+\]
+At the first power allow free initial expanding parameter and zero other components. Then $L=0$, $n=0$, $z=kb_i$. To append $j$, prescribe the $P_j$ component before its power to be $v$ relative to $p_j$. The equation for $u$ has bounded inverse for small $L$ by the displayed direct sum and finiteness. At $v=0$ the new middle input differs from $z$ by at most
+\[
+ \eta\norm z+C_1(1+\norm n+\norm L\norm z).
+\]
+Indeed at $L=0$ the linear term in $z$ is the transfer above, and the inverse varies by $O(\norm L)$. All nonexpanding inputs are $O(1+\norm n+\norm z)$ with bounded derivatives in $v$. Substitute $v=A_j^{-k}u'$ on $P_j$. The new slope is $O(e^{-c_1 k})$, the contracting offset $O(e^{-c_1 k}(1+\norm n+\norm z))$, and the middle offset is its rotated input plus $kb_j$.
+
+Choose $C>b_*$ large enough that $\max_{0\le r\le C}\sqrt{r^2-2cr+b_*^2}<C$ by checking the two endpoints. Fix $\eta C$ smaller than half the margin, then fix the conjugates and finally $k$ large. Choosing $j$ by the dot product above preserves $\norm z\le Ck$, $\norm n\le1$ and the small slope bound since the rotation fixes $b_j$. The order of choices permits large shears in the fixed conjugators.
+
+Set the last $u'$ to zero and trace back. Each earlier parameter satisfies
+\[
+ \norm u\le C_2(1+Ck)+C_2 e^{-c_1 k}\norm{u'}.
+\]
+Thus for this fixed $k$ all junctions, intermediate points and initial inputs are bounded independently of word length. If $B_0$ is first, solve $E$ with this bounded forcing by Lemma~\ref{match}, also when $P=N=0$ in the compact block. On $E$ the cone argument of Proposition~\ref{two} gives expansion at least two at each transition. The words escape, a contradiction.
+\end{proof}
+
+\section{The split six and a line}\label{six}
+In $\bigwedge^2\R^4$ any two expanding planes of the form $u\wedge\R^4$ intersect. The intersection prevents the spanning argument of \S\ref{segments}. We use it to isolate a singular term in the displacement of a product. Exchanging the two attracting endpoints will remove the affine data from its sign.
+
+\begin{prop}\label{split6}
+The affine row $O_{33}+T$ with $m=7$ is impossible.
+\end{prop}
+\subsection{Two independent offsets}
+Let $H=\R^4$ have a volume form and $W=\bigwedge^2H$ the pairing $[x,y]=\vol(x\wedge y)$ of signature $(3,3)$. The exterior-square isogeny $\SL(H)\to\SO_0(3,3)$ has kernel $\{\pm I\}$ by the Lie algebra isomorphism. Put
+\[
+ P(u)=u\wedge H,\qquad F(\phi)=\textstyle\bigwedge^2\ker\phi .
+\]
+These null three-planes are complementary exactly when $\phi(u)\ne0$. Two distinct ones in the first family meet in $\R(u\wedge u')$, two in the second in $\bigwedge^2(\ker\phi\cap\ker\phi')$.
+
+Work on a deep derived subgroup $\Delta_0$ with \eqref{one} and then $\Delta=[\Delta_0,\Delta_0]$. An initial scalar can be frozen and a hyperbolic six then has a fixed point. Thus take the line last. For a lift with simple extreme moduli write the ordered log moduli $l_1,\ldots,l_4$ and $s=l_1+l_4$. Call the two types positive and negative according to the sign of $s$. Both occur by \S\ref{cone} and inversion. For positive type the expanding plane is $P(u)$ and contracting plane $F(\phi)$ for top vector and top dual eigenvector, since the three sums involving $l_1$ are positive and the rest negative. Inversion exchanges types. In either case the horizontal fixed point is unique and the scalar drift $\beta$ is nonzero.
+
+All positive elements of $\Delta$ have the same drift sign. Otherwise conjugate one so that the expanding plane of the first and contracting plane of the second are complementary. Lemma~\ref{junction} applies with opposite drifts, and the cone argument of Proposition~\ref{two} gives escape. Orient the scalar so these drifts are positive. The negative type then has negative drift.
+
+Write the shear as $[c_g,A_gx]$ and the horizontal translation as $b_g$. Both $b,c$ are $W$-valued cocycles. For either type write
+\[
+ p_g=(I-A_g)^{-1}b_g,\qquad q_g=(I-A_g)^{-1}c_g .
+\]
+Then \eqref{tel} is $k\beta_g+[q_g,y-x]$ by invariance of the pairing.
+
+The triples $(A_g,b_g,c_g)$ on $\Delta$ are dense in the full semidirect product with $W\oplus W$. Indeed $b$ cannot be a coboundary, since the common fixed fiber would carry translations and its commutators would fix it pointwise. If the vector kernel in the triple closure were proper, irreducibility and the scalar endomorphism ring would give a nonzero linear combination of $b,c$ with zero vector kernel in the corresponding projection. That image is reductive and fixes a point. Thus $c_g=a b_g+(I-A_g)z$ for constants $a,z$. This relation extends to $\Delta_0$ since the difference cocycle vanishes on a normal subgroup with no invariant vectors, as seen by evaluating it on conjugates. Subtracting
+$(a/2)[x,x]+[z,x]$ from the scalar coordinate cancels the shear, leaving a character of $\Delta_0$. It vanishes on $\Delta$, contradicting the nonzero drift over a fixed point.
+
+\subsection{Prescribing endpoints}
+Write $u,v$ for the top and bottom vectors of a positive element and $\phi,\psi$ for their dual covectors. Its attracting and repelling flags are $(u,\psi)$ and $(v,\phi)$, with incidence $\psi(u)=\phi(v)=0$. Retain at the first flag the two offsets $p,q$ modulo $P(u)$ and at the second their classes modulo $F(\phi)$.
+
+\begin{lemma}\label{joins}
+In every neighborhood of a realized endpoint the endpoints of that kind are algebraically dense in the bundle of incident flags with two quotient vectors. The two sets of undecorated flags have the same compact closure $\mathcal F$. An attracting and a repelling datum of positive elements with opposite flags can be simultaneously approximated by the two endpoints of a single positive element.
+\end{lemma}
+\begin{proof}
+The lifted triple closure acts transitively on each bundle, moving the flags and translating the offsets independently. Thus the conjugacy orbit of a datum is algebraically dense. For an attracting datum of $a$, restrict to the open conditions of nonzero leading point and covector projections and transversality of the incoming plane to the contracting plane of $a$. Apply powers of $a$. The extreme gaps give flag convergence. For either offset subtract the fixed point and a vector of the incoming plane so that the remainder is contracting. It tends to zero. A polynomial identity on the neighborhood holds on each such tail and hence at the starting datum, since the algebraic closure of a tail of powers of an invertible element contains identity by stabilization of the descending translated closures. The inverse argument treats repellers. The same attraction on flags moves flags of either kind arbitrarily near each realized flag of the other kind.
+
+To join the attractor of $a$ to the repeller of $b$ use $a^k f b^k$ with a fixed generic $f$. Dividing the factors by signed top eigenvalues gives a rank-one limit with image $u_a$ and input covector $\phi_b$, with nonzero coefficient by $\phi_a(fu_b)\ne0$ and nonzero trace by $\phi_b(u_a)\ne0$. For the inverse require $\psi_b(f^{-1}v_a)\ne0$ and $\psi_a(v_b)\ne0$. Thus the extreme logs add up to bounded error, giving positive type and convergence of flags. The calculation works for distinct powers going to infinity as well.
+
+For either affine cocycle let $x$ be the product fixed point and $y=b^k x=f^{-1}a^{-k}x$ in that action. From $x=a^k f y=b^{-k}y$ its classes modulo $P(u_a),F(\phi_b)$ differ from the prescribed classes by $O(e^{-ck}(1+\norm y))$. The reverse bound for $y$ uses $P(u_b), f^{-1}F(\phi_a)$ with the linear action on planes. Complementarity gives $\norm x\le C+Ce^{-ck}\norm y$ and the reverse inequality. Absorb the small terms. Boundedness and convergence of the planes now give the required quotient convergence.
+\end{proof}
+
+\subsection{The singular term}
+Choose positive $g,h$ with flags numbered $1,2$ and $3,4$ in attracting, repelling order. Use primes for $h$ and require all evaluations between distinct flags nonzero. Define
+\[
+\begin{aligned}
+ e_+&=u\wedge u',& [e_-,x]&=(\phi\wedge\phi')(x),\\
+ p_\pm&=[p_g-p_h,e_\pm],& q_\pm&=[q_g-q_h,e_\pm],&
+ \mathcal N&=p_+q_--q_+p_- .
+\end{aligned}
+\]
+The plus pair depends only on attracting data, the minus pair only on repelling data by nullity. Nonvanishing of $\mathcal N$ is a nonempty algebraic open test on four independent data since each pairing gives a nonzero functional on the appropriate quotient. Lemma~\ref{joins} allows this test in any four neighborhoods before joining in pairs.
+
+Take even $m,n\to\infty$ in fixed ratio with $ns(h)-ms(g)$ tending linearly to positive infinity. By the extreme log computation $h^{-n}g^m$ is of negative type. For its horizontal fixed point $x$ put $y=g^m x=h^n x$, $z=y-x$. Subtraction gives
+\begin{align}
+ Mz&=p_h-p_g,\quad M=(A_g^m-I)^{-1}-(A_h^n-I)^{-1},\label{pole}\\
+ \beta_{h^{-n}g^m}&=m\beta_g-n\beta_h+[q_g-q_h,z].\nonumber
+\end{align}
+Each inverse term plus its adjoint equals $-I$, so $M$ is skew for $[\ ,\ ]$. Its limit is the contracting projection for $h$ minus that for $g$. The kernel is spanned by $e_+,e_-$, since equal projected parts are on the common contracting line and the remainders on the common expanding line.
+
+Put $a=\exp(-ms(g))$. The error from the limit is $O(a)$ since the closest expanding and contracting log moduli are simple, $\pm s(g)$ for $g$, and $\exp(-ns(h))=o(a)$. The slow expanding direction for $g$ is $u\wedge v$. The projection of $e_+$ there is $\psi(u')u\wedge v/\psi(v)$. Thus, using even powers,
+\[
+ \chi=[e_-,Me_+]=a C+o(a),\qquad
+ C=\frac{\psi(u')\phi(u)\phi'(v)}{\psi(v)} .
+\]
+In the skew matrix $[e_i,Me_j]$ take the kernel basis first and any complement. Its leading block has rows $(0,-\chi),(\chi,0)$, the cross blocks are $O(a)$ and the complement has invertible limit. Eliminating it costs $O(a^2)$ on the first block and $O(a)$ on the right side $(-p_+,-p_-)$. Thus the first coordinates of $z$ are $(-p_-/\chi,p_+/\chi)+O(1)$ and the rest are bounded. The last pairing in \eqref{pole} contributes $\mathcal N/(a C)+o(1/a)$, dominating both linear terms. The negative drift forces
+\begin{equation}\label{polesign}
+ \operatorname{sgn}\mathcal N=-\operatorname{sgn} C .
+\end{equation}
+
+Exchange the attracting data, leaving both repelling data fixed. Both factors in $p_+$ change sign and likewise for $q_+$, so $\mathcal N$ is unchanged. For flags $(u_i,\psi_i)$ write $s_{ij}=\operatorname{sgn}\psi_i(u_j)$ and $c_{ij}=s_{ij}s_{ji}$. The two signs of $C$ are
+\[
+ s_{13}s_{21}s_{42}s_{12},\qquad s_{31}s_{23}s_{42}s_{32}.
+\]
+Both pairings of the four data can be approximated using Lemma~\ref{joins}. Strict signs persist. By \eqref{polesign} we obtain
+\begin{equation}\label{triangle}
+ c_{12}c_{23}c_{31}=1 .
+\end{equation}
+For arbitrary pairwise transverse flags in $\mathcal F$ take approximating neighborhoods in the indicated roles, add a generic fourth flag and impose $\mathcal N\ne0$ before joining. The resulting identity depends only on the flags, so holds on all transverse triangles.
+
+\subsection{Three commuting transvections}
+Orient the rank-one traceless tensors $X_i=u_i\otimes\psi_i$ of the flags so that $\tr(X_iX_j)\ge0$ for every pair. Propagate signs from a base vertex using the edge signs $c_{ij}$. Every finite set has a common transverse neighbor by density, so triangulating any loop to such a neighbor and applying \eqref{triangle} proves consistency. On missing edges the trace is zero. The choice is unique up to common reversal. The tensors span $\lie{sl}_4$ by density and simplicity of the adjoint representation. The full semisimple projection preserves $\mathcal F$ by normality of $\Delta$. Pass to index at most two to preserve the chosen signs. The positive cone generated by the oriented tensors has interior and satisfies
+\begin{equation}\label{trace}
+ \tr(Y\Ad(\gamma)Y)\ge0
+\end{equation}
+for every $Y$ in the cone and every element of the discrete faithful adjoint projection $\Lambda<\mathrm{PSL}_4(\R)$.
+
+On $Z=\Lambda\backslash\mathrm{PSL}_4(\R)$ act on the right by
+$u(t)=I+\sum_{j=2}^4 t_j E_{1j}$. There are no $z_i\to z$ with $z_i u(t_i)\to z$ and $\norm{t_i}\to\infty$. Otherwise lift the endpoints to $c_i,c'_i\to c$. Then $c_i u(t_i)(c'_i)^{-1}\in\Lambda$. Along a limiting unit direction its adjoint action divided by $\norm{t_i}^2$ tends to $Y\mapsto-XYX$, with $X=c\lim((u(t_i)-I)/\norm{t_i})c^{-1}=r\otimes\phi$ nonzero traceless. Pairing gives $-\phi(Yr)^2$, contradicting \eqref{trace} on an open set by nondegeneracy of the trace pairing.
+
+There are no nonzero periods by taking multiples. Each point has a transverse open $12$-disk meeting each orbit at most once. Otherwise a flow box excludes small return times and shrinking disks give either a period at bounded times or the prohibited unbounded returns. Its saturation is diffeomorphic to the disk times $\R^3$. Its intersection with any union of saturated opens is $O\times\R^3$ for an open subset of the disk. Such $O$ has zero homology in degrees at least $12$ since its components are noncompact. Mayer--Vietoris gives vanishing above $12$ for any finite union of these charts and hence for $Z$ by compactness of singular cycles.
+
+But $Z$ fibers over the locally symmetric manifold with connected compact group fiber of dimension six and trivial homology systems by connectedness. The base is a classifying space with $H_7=\R$ and no homology above degree seven by \eqref{dimension}. The term $(7,6)$ of the homology spectral sequence survives by the row and column bounds. This gives $H_{13}(Z)\ne0$, proving Proposition~\ref{split6}.\hfill$\square$
+
+\section{Signed exterior volumes in dimension seven}\label{sevenforms}
+In an irreducible seven the linear unipotent radical acts trivially. The remaining central scalars equal one by the eigenvalue polynomial, applied to the scalar subgroup. For $O_{52}$ the full orthogonal closure is excluded by Abels, Margulis and Soifer~\cite{AMSform}, in the form stated in \cite[Theorem 4.3(a)]{Tomanov}. We prove the following for the other two cases.
+
+\begin{prop}\label{split7}
+There is no affine crystallographic action in dimension seven with linear part Zariski dense in $\SO_0(4,3)$ or in split $G_2$ acting on its seven-dimensional module.
+\end{prop}
+
+\subsection{The span of the null volumes}
+Write $S$ for either group, $V=P\oplus N$ with positive dimension four, negative dimension three, and $Q$ for the form with matrix $J=\operatorname{diag}(I_4,-I_3)$. Take a Cartan-compatible Euclidean structure. For split $G_2$ the form operator commutes with the compact algebra and anticommutes with the symmetric generators, so its square is scalar by irreducibility and we may normalize it to $I$. The weights are zero and the short roots
+\[
+ \pm\alpha,\quad \pm(\alpha+\beta),\quad \pm(2\alpha+\beta)
+ \qquad(\alpha\text{ short},\ \beta\text{ long}),
+\]
+by the strings from the highest short root. Opposite weights pair and we sign the zero line positively. Use orthonormal Witt coordinates
+\[
+ e_j=(p_j+n_j)/\sqrt2,\qquad f_j=(p_j-n_j)/\sqrt2,\qquad w=p_4
+ \quad(1\le j\le3)
+\]
+for orthonormal bases in $P,N$. Write $E,F$ for the spans of the $e_j,f_j$, respectively. In compact left and right frames the Cartan diagonal in order $(e_1,e_2,e_3,w,f_1,f_2,f_3)$ is
+\[
+ (s,t,h,1,s^{-1},t^{-1},h^{-1}),\qquad s\ge t\ge h\ge1 .
+\]
+For $G_2$ the three expanding logs are $v+u,v,u$ with $v\ge u\ge0$, so $s=th$.
+
+Put $[a,\xi,\eta]=\vol(a\wedge\xi\wedge\eta)$ and use the orientation of \S\ref{sign}. A maximal null plane is the graph of an isometry $U:N\to P$. The Euclidean and $Q_3$ pairings of two unit oriented volumes are respectively
+\[
+ 2^{-3}\det(I+U^t U')\ge0,\qquad 2^{-3}\det(U^t U'-I)\le0 .
+\]
+This follows from the eigenvalues of a contraction. The second vanishes exactly for intersection in a nonzero vector by equality in Cauchy--Schwarz. All these volumes have the same positive negative-space coordinate $1/\sqrt8$.
+
+Let $\mathcal O$ be the normalized $S$-orbit of $\xi_E$, and $\mathcal D$ its linear span in $\bigwedge^3 V$. The orbit contains $\xi_F$ by Weyl opposition, and equals the compact-group orbit by Iwasawa decomposition since the positive triangular group preserves the top plane. For the full orthogonal group it consists of all oriented null volumes and spans the exterior space. Indeed the $192$ injections $n_j\mapsto\pm p_{\sigma(j)}$ give every coordinate triple by averaging with products of the signs. For $G_2$ we work only in $\mathcal D$. An element with three expanding eigenvalues counted with multiplicity has both expanding and contracting volumes in $\mathcal O$. In $G_2$ conjugate its hyperbolic part into the closed chamber. Three expanding weights imply $u>0$ and the commuting parts preserve the two aggregate spaces.
+
+Write $\gamma x=A_\gamma x+a_\gamma$. For clarity, faithfulness and discreteness of the linear projection also follow directly in this irreducible setting. The translations in $\Gamma$ span an invariant subspace. If nonzero they form a full lattice by irreducibility and discreteness, and properness leaves finitely many cosets by moving the image of zero into a bounded parallelepiped. This contradicts density. With trivial translation kernel the projection is faithful. The radical of the affine algebraic closure is the kernel of its projection onto the semisimple linear group, up to finite centers. The projection argument of \S\ref{effective} therefore gives discreteness. All elements with three expanding eigenvalues have the same strict sign of the increment of \S\ref{sign}. Otherwise conjugate one to make the junction transverse, possible since $E,F$ are in the same orbit. Transversality precludes inverse positive powers and Lemma~\ref{junction} applies. Choose the overall volume sign so the translation paired with the ordered expanding and contracting volumes gives a positive bracket.
+
+\subsection{Detecting affine displacement}
+For $A=A_\gamma$ put
+\begin{align*}
+ M(A)&=\norm{\textstyle\bigwedge^3 A}=sth=M(A^{-1}),&
+ T_A&=(\textstyle\bigwedge^3 A)/M(A),\\
+ C_\gamma(\xi,\eta)&=[a_\gamma,T_A\xi,\eta],&
+ b_\gamma&=\norm{C_\gamma|_{\mathcal D\times\mathcal D}},\\
+ d_\gamma&=\min_{l\in V}(\norm l+\norm{Al+a_\gamma}).
+\end{align*}
+Here the bilinear norm is the supremum on unit pairs. The minimum exists by coercivity and tends to infinity off finite sets by properness. We have
+\begin{equation}\label{transport}
+ [Al,T_A\xi,\eta]=[l,\xi,T_{A^{-1}}\eta],\qquad
+ c\,d_\gamma\le b_\gamma\le d_\gamma
+\end{equation}
+for a fixed $c>0$. The identity uses determinant one and equal denominators. Exterior multiplication by a vector has its length as norm and the complementary pairing has norm one. Subtracting $Al$ gives the upper bound.
+
+For the lower bound, $a\mapsto[a,\xi_E,\eta]$ for $\eta\in\mathcal O$ span the annihilator of $E$. This follows by complementary wedges in the full exterior space. For $G_2$ the $Q$-dual span contains $w$ by \eqref{orient} and is invariant under the stabilizer of $E$. The positive short-root operators take $w$ to nonzero vectors in each expanding line by the length-three strings through zero. They preserve $E$ since adding a positive root to a strictly positive weight cannot yield a nonpositive one. Thus the span contains $E$ and $w$, the entire $Q$-orthogonal of $E$. The same holds for $F$. Compactness on the Euclidean unit spheres perpendicular to the planes gives a uniform lower norm bound. Test $\xi$ on the input top volume to bound the component of $a_\gamma$ off the top output plane by $O(b_\gamma)$. Test $\eta$ on the input top volume of $A^{-1}$ and transport to bound the component of $A^{-1}a_\gamma$ off the original contracting input plane. Taking $l$ to cancel just the top output component gives the lower estimate, also when singular values coincide.
+
+\subsection{A positive average}
+Choose a regular split element with three expanding eigenvalues by \S\ref{cone}. Take a basis of $\mathcal D$ from the normalized $\Gamma$-orbit of its attracting volume and another from that of its repelling volume. Denote their sums by $z_+,z$. Both are interior relative to $\mathcal D$ in the closed positive cone generated by $\mathcal O$, which has compact base by the common negative-space coordinate. Density gives spanning since linear tests on wedges can use unnormalized representatives. In fact every neighborhood of either orbit member contains a basis from that orbit. Make the member attracting by conjugating the element or its inverse. Orbit points transverse to the repeller span by density on that open test. A common high power sends a basis of them into the neighborhood.
+
+\begin{lemma}\label{average}
+For the convex hull of any finite collection of translates $(\bigwedge^3 A_\delta)z_+$ there are $c_1>0,C_1$ with
+\[
+ C_\gamma(y,z)\ge c_1 b_\gamma-C_1
+\]
+for all $y$ in the hull and all $\gamma$.
+\end{lemma}
+\begin{proof}
+Along any escaping sequence take limits $T_A\to T$, $T_{A^{-1}}\to T'$ on the exterior space and $C_\gamma/b_\gamma\to C$ on $\mathcal D$. Then $\norm C=1$. The pairing $Q_3(T\,\cdot,\cdot)=Q_3(\cdot,T'\,\cdot)$ has norm one on $\mathcal D$, since before taking limits it attains absolute value one on the top input and opposite output volumes in Cartan frames.
+
+Choose units $\xi,\eta$ in the respective attracting and repelling orbits with $Q_3(T\xi,\eta)\ne0$. There are connectors $f_j\in\Gamma$ with linear parts $B_j$ such that $T_{B_j},T_{B_j^{-1}}$ tend on the whole exterior space to
+\[
+ \pm\xi Q_3(\cdot,\eta),\qquad \pm\eta Q_3(\cdot,\xi),
+\]
+respectively. Take high powers of the chosen regular element between fixed left and right multipliers transporting the attracting and, by inverse on the right, repelling planes as specified. The leading exterior term has rank one with functional given by the opposite volume by invariance. Both displayed operators have norm one since $\bigwedge^3 J$ is orthogonal.
+
+Consider $T_{B_j}T_A$ and $T_{B_j^{-1}}T_{A^{-1}}$, first along the escaping sequence, then as $j\to\infty$. Both final limits have rank one and nonzero trace. Thus for large fixed $j$ and sufficiently late sequence indices they have simple dominant lines with oriented unit representatives $\xi',\eta'$ converging in these successive limits to $\xi,\eta$. Indeed the strict exterior gap forces a gap between third and fourth eigenvalue moduli by triangularization. Reciprocity puts the fourth modulus at one. The lines are null volumes with signs fixed by the negative-space coordinate.
+
+For $AB_j$ the expanding and contracting volumes are positive multiples of $T_A\xi'$ and $\eta'$. Apply the sign to $\gamma f_j$ and transport its additional translation by \eqref{transport} to obtain
+\[
+ C_\gamma(\xi',\eta')\ge-\norm{a_{f_j}} .
+\]
+Divide by $b_\gamma\to\infty$ and take limits in the specified order. This gives $C(\xi,\eta)\ge0$. Near any orbit pair the two local bases contain a pair on which $Q_3(T\,\cdot,\cdot)$ is nonzero. Continuity extends the inequality to all orbit pairs. Each translate of $z_+$ is a positive sum of an orbit basis. Its evaluation together with $z$ under $C$ is strictly positive, since otherwise an entire basis rectangle would vanish. Compactness by subsequences now gives a uniform positive lower bound for the normalized evaluations off a finite set for each of the finitely many translates. Convexity and enlarging $C_1$ finish the proof.
+\end{proof}
+
+\subsection{Continuous frames}
+Choose a compact covering set $K$ and smooth locally finite weights $\theta_\gamma(x)$ proportional to $\psi(\gamma^{-1}x)$ for a nonnegative compactly supported bump positive on $K$, normalized to sum to one. Average $(\bigwedge^3 A_\gamma)z_+$ with these weights to obtain an equivariant $F(x)$. In the symmetric space $S/K_S$ minimize the weighted sum of squared distances to $A_\gamma K_S$. Existence and uniqueness follow from coercivity and strict convexity in this complete simply connected space of nonpositive curvature. The minimizer is continuous by local finiteness and a local bound on its distance to a fixed point. Uniqueness gives equivariance. Take its positive symmetric representative $H(x)\in S$ by Cartan decomposition. For $x=\gamma y$, $y\in K$, we have
+\begin{equation}\label{frame}
+ H(x)=A_\gamma H(y)k,\qquad F(x)=(\textstyle\bigwedge^3 H(x))u(x)
+\end{equation}
+with $k\in K_S$ orthogonal and $u(x)$ ranging in a compact subset of the cone interior. Indeed $F(K)$ is contained in a finite hull as in Lemma~\ref{average} and the exterior actions of $H(y)k$ and their inverses preserve the cone.
+
+Let $s\ge t\ge h\ge1$ now denote the boosts of $H=H(x)$. Then $s\to\infty$ at infinity by \eqref{frame} and the discrete faithful projection. Identifying covectors by the Euclidean metric, set
+\[
+ L=(I+H^2)^{1/2},\quad X=L^{-1}x,\quad r=\norm X,\qquad
+ m_x(a)=[a,T_Hu(x),z],\quad b_x=Lm_x .
+\]
+There exist constants $M_0,a_0>0$ such that off a sufficiently large ball
+\begin{equation}\label{out}
+ r\longrightarrow\infty,\qquad \norm{b_x}\le M_0,\qquad b_x\cdot X\ge a_0 r .
+\end{equation}
+Indeed $\norm{b_x}^2=\norm{m_x}^2+\norm{Hm_x}^2$ and each unsquared norm is at most $\norm{u(x)}\norm z$ by \eqref{transport} and symmetry. Take $M_0$ to bound this product too. Diagonalization gives
+\[
+ r^2=\min_v(\norm{x-Hv}^2+\norm v^2).
+\]
+Substitute $v=k^{-1}H(y)^{-1}(y-l)$, so $x-Hv=A_\gamma l+a_\gamma$. The substitution and its inverse have uniformly bounded coefficients on $K$. Thus $1+r$ and $1+d_\gamma$ are uniformly comparable, and escaping points require escaping tiles. Finally
+\[
+ b_x\cdot X=\frac{M(A_\gamma)}{M(H)}
+ \left(C_\gamma(F(y),z)+[A_\gamma y,T_{A_\gamma}F(y),z]\right).
+\]
+The ratio is bounded above and away from zero by \eqref{frame}. Inverse transport bounds the last term. Lemma~\ref{average} and \eqref{transport} give \eqref{out}. It is the transported $b_x$ that has the required lower bound.
+
+\section{Enclosing hypersurfaces}\label{boundary}
+The following choice of boundary handles the region in which only the first boost is large. On this region we will remove one component of $b_x$ while retaining positive pairing with $X$.
+
+\begin{lemma}\label{avoid}
+Fix $C\ge1$ and $0<\eps\le1$. Far out where $s>2C$, call $x$ exceptional if
+\begin{equation}\label{exception}
+ t\le C,\qquad \norm{\pr_{\text{top line of }H}X}\ge\eps r .
+\end{equation}
+There are bounded smooth open sets containing arbitrarily large balls whose boundaries miss the exceptional set.
+\end{lemma}
+\begin{proof}
+For $G_2$ this follows from $s=th\le t^2$. In general let $e$ be the top unit vector with $x\cdot e>0$ at an exceptional point. It is null, with partner $Je$ of eigenvalue $1/s$. The restriction of $L$ off $e$ has norm at most $\sqrt{1+C^2}$, so
+\begin{equation}\label{thincone}
+ x\cdot e\ge\eps sr,\qquad
+ \norm{x-(x\cdot e)e}\le D(x\cdot e)/s,\qquad D=\sqrt{1+C^2}/\eps .
+\end{equation}
+For another point use primes and put $d(x,x')=\norm{H^{-1}H'}$. It is symmetric by reciprocal singular values and satisfies the multiplicative triangle inequality. For each fixed $U\ge1$ there exists $D_U$ with
+\begin{equation}\label{chart}
+ d(x,x')\le U\quad\Longrightarrow\quad \norm{H^{-1}(x'-x)}\le D_U .
+\end{equation}
+Indeed in charts $x=\gamma y$, $x'=\gamma'y'$ over $K$ the relative linear part of $\gamma^{-1}\gamma'$ is bounded by a fixed multiple of $U$ by \eqref{frame}. Only finitely many such elements occur. The last norm equals $\norm{H(y)^{-1}((\gamma^{-1}\gamma')y'-y)}$.
+
+Choose $B>2$ and assign height $j=\lfloor\log_B s\rfloor$. Suppose two exceptional points have $|j-j'|\le1$, $d\le U$ and $r\ge2D_U/\eps$. Then $\norm{x'-x}\le sD_U\le(x\cdot e)/2$. The radii differ by a factor at most two, $x'\cdot e\ge(x\cdot e)/2$, and the perpendicular component of $x'$ relative to $e$ has length at most $D(x\cdot e)/s+CD_U$. The distance from a unit vector to the direction of a vector with positive inner product with it is at most twice the perpendicular length divided by that inner product. Using \eqref{thincone} also at $x'$ gives
+\[
+ \delta=\norm{e-e'}\le(4D+2C)/s+2D/s'\le K_0/\min(s,s'),\qquad K_0=6D+2C .
+\]
+Split off the top terms of $H^{-1}$ along $Je$ and of $H'$ along $e'$. The remainders have norm at most $C$ and send $e$ to $e/s$ and $Je'$ to $Je'/s'$, respectively. Nullity gives $|(Je)\cdot e'|=|Q(e-e',e-e')|/2\le\delta^2/2$. Multiplying the decompositions and using symmetry for the row estimate yields
+\begin{align}
+ d&\le ss'\delta^2/2+(s+s')C\delta+s'/s+s/s'+C^2 \nonumber\\
+  &\le B^2K_0^2/2+(1+B^2)CK_0+2B^2+C^2=:D_* .\label{shortcut}
+\end{align}
+Crucially $D_*$ is independent of $U$.
+
+Take the tiles $\gamma K$ meeting the exceptional set outside a large truncating ball and choose an exceptional representative there in each. Join intersecting tiles. Neighboring representatives have $d\le U_0$ independent of the truncation by \eqref{frame} and finiteness of the elements translating $K$ to meet itself. Now fix $B>\max(2,U_0)$, compute $D_*$, put $A=\max(1,U_0,D_*)$ and use \eqref{chart} with $U=A^2$. Only now take the truncation so far out that $r\ge\max(1,2D_U/\eps)$.
+
+Call a step admissible if $d\le A$ and the height gap is at most one. Tile edges qualify since the ratio of top norms is bounded both ways by $d$. In two admissible steps with middle height at least both outer heights, the outer height gap is at most one and $d$ between the outer points is at most $A^2$. Equation~\eqref{shortcut} improves this to $A$. Thus one may erase the middle point and retain admissibility.
+
+After repeated erasures heights strictly decrease, possibly have one flat step at the minimum, then strictly increase, since a nondecreasing step forces all subsequent steps to increase strictly. Between heights $i,j$ there are at most $i+j+1$ steps, each changing radius by a factor at most two. Starting at $x_0$ of height $i$, every representative $x$ of height $j$ in its component satisfies
+\[
+ \eps B^j\le\norm x\le 2^{i+j+1}\norm{x_0}.
+\]
+Since $B>2$, this bounds $j$ and then $\norm x$. Local finiteness makes each component finite.
+
+Enlarge the desired closed ball to contain the discarded region in its interior. Adjoin all selected tile components meeting the ball. This is compact and disjoint from the closed union of the other selected tiles. A smooth compactly supported bump equal to one near the compact set and supported off that union has a regular superlevel set at a value between zero and one. Its boundary misses \eqref{exception}.
+\end{proof}
+
+\section{The degree obstruction}\label{degree}
+We finish Proposition~\ref{split7}. To obtain a tangent line on a surface, we use the top expanding direction where it is isolated and the first two together where the second boost is large.
+
+\subsection{Two estimates in an eigenframe}
+Work in a compact eigenframe of $H$. Project the top line to $N$ when $s>t$, obtaining $U_1$, and the first two expanding directions to $N$ when $t>h$, obtaining $U_2$. They vary continuously on their respective gap sets and are spanned there by $n_1$ and by $n_1,n_2$.
+
+The multiplier of $e_1\wedge e_2\wedge e_3$ in $T_H$ is one and every other multiplier is at most $1/h$. The absolute product of that coordinate of $u(x)$ and the $f_1\wedge f_2\wedge f_3$ coordinate of $z$ is uniformly bounded below by $c_3>0$. Up to signs these coordinates are Euclidean pairings with orbit volumes, nonnegative on the cone and strictly positive in its relative interior since nonzero on $\mathcal D$. Use compactness of frames and \eqref{frame}. Hence
+\begin{equation}\label{large3}
+ |m_x\cdot w|\ge c_3-M_0/h .
+\end{equation}
+
+For $D_0=\Span(p_3,p_4,n_3)$, keep in $T_Hu(x)$ just $e_1\wedge e_2\wedge a$ with $a\in D_0$. All other multipliers are at most $1/t$. Only the block $f_1\wedge f_2\wedge b_0$ of $z$ contributes to pairing this term against $D_0$. Thus
+\begin{equation}\label{large2}
+ \norm{\pr_{D_0}m_x-v}\le M_0/t,\qquad
+ v(d)=\pm\vol_{D_0}(d\wedge a\wedge b_0),\qquad
+ \norm v\le M_0,\quad Q(v,v)\ge0 .
+\end{equation}
+To see the last inequality, project an oriented null volume to the block with $e_1,e_2$ and one $D_0$ direction. If its first two rows have rank below two this gives zero. Otherwise eliminate these rows on the third vector. Its $D_0$ component is null or zero by isotropy, since the other remaining components are along $f_1,f_2$. The resulting residual vector, with its signed two-row minor, belongs to one fixed closed causal cone. Indeed pair the original volume by $Q_3$ with $f_1\wedge f_2$ completed by any future null vector of $D_0$. The orientation sign of the completion is constant on the connected circle of future null directions. The determinant sign of \S\ref{sevenforms} gives a common weak sign for all these residual pairings, distinguishing the two time orientations for a nonzero null vector. Positive sums remain causal, as does the result of the residual boost divided by $h$. Hence $a$ is causal or zero. The $Q$-dual of the covector $v$ is perpendicular to $a$. In signature $(2,1)$ the perpendicular of a nonzero causal vector is positive semidefinite, and $v=0$ if $a=0$. The Euclidean and indefinite representatives have the same $Q$-square. This proves \eqref{large2} also in the smaller span for $G_2$.
+
+\subsection{A surface mapping to the negative sphere}
+Choose, in order,
+\begin{align*}
+ &\la=a_0/2,\quad 0<\eps\le\min(1/2,a_0/(2M_0)),\quad h_0>\max(1,2M_0/c_3),\\
+ &T>\max(2h_0,256h_0M_0^2/\la^2),\\
+ &0<\theta<\min(1/32,c_3/(4M_0),\la^2/(256h_0M_0^2)).
+\end{align*}
+Use Lemma~\ref{avoid} with $C=3T$ to choose an oriented boundary $\Sigma$ where \eqref{out} holds and $s>6T$. From $b_x$ subtract its component along the top eigenline times a continuous cutoff equal to one for $t\le2T$ and zero for $t\ge3T$, linear between. The result $\mu$ is continuous since the line is isolated on the support. The removed pairing with $X$ has absolute value at most $M_0\eps r$ by avoidance. Hence
+\[
+ \mu\cdot X\ge\la r,\qquad \la\le\norm\mu\le M_0 .
+\]
+The map $\mu/\norm\mu:\Sigma\to S^6$ has total degree one. Normalized interpolation takes it first to $X/\norm X$, then to $x/\norm x$ by positivity of $L^{-1}$. The latter has degree one by excision at the enclosed origin, with all boundary components oriented as boundaries.
+
+Choose a smooth map $k$ within $\theta$ of this normalized map transverse to the unit sphere $S(N)$ in $N$. Its degree is unchanged. The preimage $Z=k^{-1}(S(N))$ is a closed oriented surface and $\nu=k|_Z$ has total degree one to $S(N)$. Use the pulled-back normal orientation. A regular value of $\nu$ is regular for $k$ with the same local signs by the normal isomorphism. On $Z$,
+\[
+ \norm{\mu-\norm\mu\,\nu}\le\theta M_0 .
+\]
+For $t\le2T$ we have $\mu\perp e_1$, so $\norm{\pr_{U_1}\nu}\le\sqrt2\,\theta$ by normalized closeness.
+
+For $t\ge T$ we have $h<h_0$. Indeed the $w$ coordinate of $\mu$ is $\sqrt2$ times that of $m_x$, unchanged by the correction, and \eqref{large3} would contradict closeness to $N$ for $h\ge h_0$. Thus $U_2$ is defined there. The correction leaves the $D_0$ component unchanged. Put
+\[
+ n=\norm\mu\,(\nu\cdot n_3)n_3,\qquad y=(L|_{D_0})^{-1}n .
+\]
+By \eqref{large2}, $\norm{v-y}\le M_0(\theta+1/T)$ and both norms are at most $M_0$. In the $e_3,f_3$ directions the inverse scales are $1/\sqrt{1+h^2},1/\sqrt{1+h^{-2}}$. Consequently
+\[
+ Q(y,y)=-\frac{h\norm n^2}{1+h^2}\le-\frac{\norm n^2}{2h_0},
+ \qquad \norm n^2\le4h_0M_0^2(\theta+1/T)<\la^2/16,
+\]
+using $Q(v,v)\ge0$ and $\norm J=1$. Thus $|\nu\cdot n_3|<1/4$ and $\norm{\pr_{U_2}\nu}>3/4$.
+
+\subsection{A line in the pulled-back tangent bundle}
+For $t\le2T$ project $U_1$ into the tangent plane of $S(N)$ at $\nu$ to get a line $A$. For $t\ge T$ take $B=U_2\cap T_\nu S(N)$. The estimates give continuity on the two closed regions. On their overlap $n_1\in U_2$ and
+\[
+ \norm{\pr_B n_1}^2=1-\frac{|\nu\cdot n_1|^2}{\norm{\pr_{U_2}\nu}^2}>0 .
+\]
+First projecting $n_1$ into the tangent plane leaves this projection unchanged. Hence $A,B$ are never perpendicular there. Map $v\in A$ to $(1-a)v+a\pr_B v$ with $a=(t-T)/T$ on the overlap. The image of a nonzero $v$ has positive dot product with it, so the image lines interpolate continuously without choosing signs.
+
+Orient the unit-vector double cover of this line by pullback from $Z$. The lifted $\nu$ has total degree two. With $u$ the tautological unit tangent vector, the formula
+\[
+ \cos(\pi b)\nu+\sin(\pi b)u,\qquad 0\le b\le1 ,
+\]
+on the cover gives a homotopy to its negative. The antipodal map on $S^2$ has degree $-1$, forcing $2=-2$. This proves Proposition~\ref{split7}.\hfill$\square$
+
+\section{A codimension-one class in the symmetric space}\label{ends}
+The rows $O_{33}+2T$ and $S_4+K_3+T$ have different affine geometry but the same noncompact projection. In both cases \eqref{dimension} gives an eight-cycle in a locally symmetric nine-manifold. We prove the specific lattice criterion needed here.
+
+\begin{prop}\label{slfour}
+Let $\Lambda$ be a torsion-free discrete Zariski-dense subgroup of $G=\SL_4(\R)$. If $H_8(\Lambda;\R)\ne0$, then $\Lambda$ is a lattice.
+\end{prop}
+Put $K=\SO(4)$, $X=G/K$, $Y=\Lambda\backslash X$. The dimension of $X$ is $15-6=9$. Suppose for a contradiction that $Y$ has infinite volume.
+
+\subsection{A finite-volume exterior component}
+By Poincar\'e duality there is a closed smooth compactly supported one-form $\alpha$ on $Y$ with no compactly supported primitive. Pull it back to $\Lambda\backslash G$. For $g\in G$ integrate along $z g_t$ for a path from identity to $g$, obtaining $c(g)(z)$. Projected paths lift to $X$ with the same endpoints after fixing a lift of $z$, so the integral is path independent. Concatenation gives $c(gh)=c(g)+R_g c(h)$ for the right unitary action. This is a continuous $L^2$ cocycle. Over compact sets of $g$ use finitely many smooth local path families contained in a common compact set. The supports in $z$ then lie in a fixed compact set by compactness of $K$.
+
+Property $(T)$ in its Hilbert fixed-point form~\cite{BHV} gives $c(g)=R_g f-f$ for $f\in L^2$. Averaging against a smooth compactly supported probability density on $G$ gives a smooth representative of $f$ by convolution and the smooth local integral formulas. The identity now holds everywhere. Paths in $K$ give $c(k)=0$, so $f$ descends to $Y$ with $df=\alpha$. Outside a compact smooth domain containing the support, $f$ is constant on each of finitely many exterior components by boundary collars. On some component $E$ with noncompact closure its constant is nonzero, since otherwise $f$ would be compactly supported. Thus $E$ has finite volume and another component has infinite volume.
+
+For every positive $\varepsilon$ the subset of $E$ of injectivity radius at least $\varepsilon$ has compact closure in $Y$. Otherwise disjoint embedded balls of a fixed small radius away from the boundary would have infinite total volume. Moreover, for any prescribed compact set the open part of $E$ outside it carries a class mapping nontrivially to $H_8(Y)$. Take a compactly supported smooth cutoff $\chi$ equal to one near the set and the boundary. Put $F=1-\chi$ on $E$ and zero elsewhere. Then $dF$ has compact support in the indicated open part and no compactly supported primitive on $Y$, since the constants at the two escaping components differ. Apply naturality of compact-support duality under open inclusion.
+
+\subsection{Nondivergence for one-parameter unipotents}
+\begin{lemma}\label{return}
+For any discrete $\Delta<G$ and $h_t=\exp(tZ)$ with $Z$ nilpotent, there are $t_i\to+\infty$ such that $h_{t_i}^{-1}\Delta h_{t_i}$ misses a fixed identity neighborhood except at identity.
+\end{lemma}
+\begin{proof}
+Use the Frobenius norm, $p_t=\Ad(h_t^{-1})$, and
+$\Omega=\{W\in\lie{sl}_4(\R):\exp W\in\Delta\}$. Zero is isolated in $\Omega$. Choose a small closed ball of radius $a$ in a principal exponential chart. By the strong Zassenhaus lemma~\cite[Theorem 8.16]{Rag}, in every conjugate of $\Delta$ the elements with logs in the ball lie in a connected nilpotent subgroup. Its algebraic closure is connected nilpotent by the commutator identities. Its torus centralizes its unipotent radical. Principal logarithms of the semisimple parts retain all these commutations by functional calculus. The unipotent logarithms are simultaneously strictly upper triangular over $\C$. Hence these short logarithms generate a Lie algebra of class at most three.
+
+For any span $W$ of logarithms simultaneously short at some time, transported back to time zero, set $L_W=\Span_{\Z}(\Omega\cap W)$. We claim that
+\begin{equation}\label{denom}
+ 12 L_W\subset\Omega\cap W .
+\end{equation}
+For a finite signed list of logs in $W$ the product of their exponentials is $\exp(S+B/2+C/12)$, with $S$ their sum, $B$ an integral combination of pair brackets and $C$ an integral combination of triple brackets. This follows by the class-three Baker--Campbell--Hausdorff formula and induction, since two successive halves cost at most a quarter. Here the identity for exponentials holds also in the presence of a central torus, by passage through the simply connected nilpotent group. A group commutator is the exponential of the pair bracket plus half an integral combination of triples, and triple commutators are exponentials of the triple brackets. Thus exponentials of even combinations of pairs plus arbitrary integral triples are in the group generated by the list, since these brackets commute. The correction is
+\[
+ \exp(-12(S+B/2+C/12))\exp(12S)=
+ \exp(-6B-C-36[B,S]).
+\]
+This proves \eqref{denom}. Consequently $L_W$ is a lattice in $W$ with a uniform positive lower bound on its nonzero lengths at time zero, and for nested spans
+\begin{equation}\label{nested}
+ L_{W'}\subset L_W\cap W'\subset \tfrac1{12}L_{W'} .
+\end{equation}
+The same denominator works for logs of discrete subgroups of unipotent matrix groups of this size.
+
+We include the interval argument, adapting the flag marking method of \cite[\S4]{KM}. On $I=[0,T]$ take the inclusion poset of nonzero spans of finite lists in $\Omega$ simultaneously shorter than $a$ under some $p_t$, $t\in I$. This poset is finite. The vectors are in a compact union of inverse images of the closed ball. Their exponentials take finitely many values. An accumulating sequence in one fiber, on passing to a limiting witness time, would violate local injectivity of the exponential there. Chain length is at most $15$. Set
+\[
+ f_W(t)=\covol(p_t L_W)/\rho^{\dim W}.
+\]
+It is the norm of a vector polynomial of degree bounded by $N=210$, by applying exterior powers of $p_t$ to a basis volume. Choose $\rho>0$ small enough that $f_W(0)\ge1$ uniformly in $T$, by Minkowski's first theorem and the common lower bound. We may decrease it further.
+
+For $0<e<1$ mark a time if there is a chain, possibly empty, on which $e\le f_W\le1$, with every other member comparable to the whole chain having value at least one. We prove that unmarked times have measure at most $C_l e^{1/N}|I|$ for chain bound $l$. The same assertion holds on any bounded closed interval on which every polynomial norm has supremum at least one.
+
+First, on any interval $J$ the set where a polynomial norm is below $e$ times its supremum has measure at most $C e^{1/N}|J|$. From a set of measure $b>0$ choose $N+1$ points separated by $b/(2N+2)$ by successive removal. Vector-valued Lagrange interpolation gives $1\le(N+1)e((2N+2)|J|/b)^N$. Next, at an unmarked point some function is below one. Choose one with largest distance to its closed set $\{f\ge1\}$ on the real line. On the open interval centered there with this radius the chosen function is below one with supremum one. Every other function has supremum at least one on its closure. In the subposet of members comparable to the chosen one, excluding itself, chain length drops by one. A marking there extends by the chosen member wherever its value is at least $e$. Induction and the polynomial bound apply to this interval. Cover a compact subset of the unmarked set by finitely many such intervals and discard redundant ones. Multiplicity is at most two since among three intervals through a point one is covered by the other two. All lie in the concentric triple of $I$. Thus $C_0=0$, $C_l=6(C_{l-1}+C)$ suffice by inner regularity.
+
+Choose $e$ with $C_{15}e^{1/N}<1/2$. At a marked time transport the spaces, $\Omega$ and lattices by $p_t$ and suppress $p_t$ from the notation. Every member of the marking chain has a spanning list of genuine logarithms of norm at most $A\rho$ for a constant depending only on $e$ and dimension. To prove this, adjoin zero with covolume one. For consecutive $W'\subset W$ put $j=\dim W'$, $k=\dim W-j$. The orthogonal projection of $L_W$ off $W'$ is a $k$-lattice of covolume at most $12^j\rho^k/e$ by \eqref{nested}. For $k>1$ its first minimum is at least $\rho/12$. Otherwise lift a shorter nonzero vector $p$ and round along $j$ independent genuine logs already obtained in $W'$. The lift $v$ has norm at most $\norm p+jA'\rho$ for the preceding constant $A'$. For sufficiently small $\rho$, $12v$ is a genuine log simultaneously short with the earlier list, so $W'+\R v$ belongs to the poset. Its normalized covolume is at most $f_{W'}12\norm p/\rho<1$, impossible strictly between consecutive members.
+
+Minkowski's second theorem now supplies $k$ independent projected vectors of size $O(\rho)$, also for $k=1$ by covolume alone. Lift, round and multiply by 12 for the next list. Only finitely many dimensions and steps occur, so all shortness requirements may be met by choosing $\rho$ at the start independently of $T$. Finally any nonzero genuine log shorter than $e\rho$ could be adjoined to the last chain member not containing it, possibly zero. The new span is comparable to the chain and has normalized covolume below $e$, impossible even if it equals a chain member. Thus at least half of each interval avoids nontrivial elements in the exponential ball of radius $e\rho$, proving the lemma.
+\end{proof}
+
+\subsection{From a short unipotent to a horospherical lattice}
+Choose $\tau>0$ so that over the compact boundary of $E$ no frame has a nonidentity element of $\Lambda$ with log norm below $\tau$ in that frame. Use the $K$-invariant Frobenius norm. Suppose a frame $g$ over $E$ admits such a unipotent $\lambda$ with short nilpotent log. Choose a connected unipotent $U$ of maximal dimension containing $\lambda$ with $\Lambda\cap U$ a lattice. The one-parameter group of $\log\lambda$ starts the choice. By nilpotent lattice theory~\cite[Chapter 2]{Rag} and \eqref{denom}, $L=\Span_\Z\log(\Lambda\cap U)$ is a lattice in $\lie u$ with $\exp(12L)\subset\Lambda$.
+
+Choose an orthonormal frame at $gK$ adapted to a full $U$-invariant flag, making $U$ upper unitriangular there. Move the frame on the right by a positive diagonal ray with strictly decreasing exponents of sum zero. Every log in $\lie u$ contracts in this frame, including $\log\lambda$, so the projected ray stays in $E$. At a sufficiently distant frame $g_0$, the covolume of $\Ad(g_0^{-1})L$ is small enough to force a vector shorter than $\tau/12$ in any lattice of that dimension and covolume.
+
+Let $H$ be the ordinary identity component of the algebraic normalizer of $U$, and $R$ its unipotent radical. We have $U\subset R$. For $h\in R$ the lattice $\Ad(g_0^{-1}h^{-1})L$ has the same covolume since $h$ acts with determinant one on $\lie u$. By Minkowski and \eqref{denom} there is a genuine short nonzero log throughout this connected family. Thus the frames $hg_0$ project into $E$. For each $Z\in\lie r$ apply Lemma~\ref{return} to $\Delta=\Lambda$ and $h_t=\exp(tZ)$, conjugating the resulting fixed neighborhood by $g_0^{-1}$. The frames $h_{t_i}g_0$ have injectivity radius bounded below. Indeed every member of $K$ has some positive power in the fixed neighborhood by compact recurrence. The union of the corresponding open power preimages contains a neighborhood of $K$, and torsion-freeness rules out nonidentity elements there. The compactness conclusion for the thick part of $E$ and compactness of $K$ now give $\gamma_i\in\Lambda$ with $\gamma_i h_{t_i}g_0$ in a compact set.
+
+These returns can be made in $H$. The lattices $\Ad(\gamma_i)L$ have bounded covolumes in their spans by the returning frames and determinant equality. They have a common positive minimum since their twelvefold multiples exponentiate into $\Lambda$. Minkowski's second theorem gives bounded independent spanning lists. Their twelvefold multiples are nilpotent logs of finitely many elements of $\Lambda$ in a compact set, hence have finitely many possibilities by uniqueness. Pass to equal spans and multiply the $\gamma_i$ on the left by one fixed inverse. They now normalize $U$. Passing to one of the finitely many components and repeating the correction gives
+\begin{equation}\label{normret}
+ \delta_i\in D=\Lambda\cap H,\qquad
+ \delta_i\exp(t_iZ)\ \text{in a compact subset of }H .
+\end{equation}
+
+We prove that \eqref{normret} for every $Z$ forces $U=R$. Project $H$ onto a reductive complement by $\pi$. For a sufficiently small neighborhood $O$ of identity there, the subgroup $D_0$ generated by elements of $D$ projecting into $O$ is nilpotent. Indeed split a filtration of $\R^4$ by successive $R$-fixed spaces equivariantly for the reductive complement. The matrices are block triangular with projected diagonal. A common block scaling contracts the off-diagonal parts of any finite list into a Zassenhaus neighborhood while keeping the diagonals. The connected nilpotent group supplied by Zassenhaus has class at most three in this matrix size by triangularization of its unipotent part and centrality of its torus in the algebraic closure. Any commutator involves finitely many generators, giving the claim.
+
+Let $\Delta_0$ be the finite-index intersection of $D_0$ with the algebraic identity component of its closure. That component is nilpotent, a product of a central torus $S$ and a unipotent group $V$. For each $Z$ the projected $\delta_i$ have a convergent subsequence. A left correction by one late inverse puts all remaining projections in $O$, and a further fixed coset correction puts the returning elements in $\Delta_0$. Write them $s_i v_i$. Their projections to the two factors of the algebraic image under $\pi$ are separately bounded by regularity of the factor maps. The torus projects isomorphically onto its image since the kernel is unipotent, so $s_i$ are bounded. Lift $\pi(v_i)$ to bounded $w_i\in V$ using logarithms and a linear section. Then $f_i=w_i^{-1}s_i^{-1}\delta_i\in V\cap R$ and $f_i\exp(t_i Z)$ stays bounded in $R$.
+
+For $F=V\cap R$, the quotient $F\backslash R$ has polynomial coordinates in logarithms. Extend $\lie f$ one dimension at a time by the nilpotent normalizer condition, each term an ideal in its successor. Factor with $F$ on the left and exponentials of the added directions in order, solving from the last quotient backwards. The resulting coordinates of $\exp(tZ)$ are polynomial and bounded along $t_i\to\infty$, hence constant and zero at time zero. Thus $Z\in\operatorname{Lie}(V\cap R)$. The group $V$ was fixed before choosing $Z$, so $R\subset V$.
+
+The torus $S$ centralizes $R$ and $U$. If over $\C$ it had distinct character spaces $A,B$ on the defining module, choose $A$ with nontrivial $U$ action and $B$ a different one. Take a nonzero $U$-fixed $v\in\lie u A$ from the last nonzero power of $\lie u$ on $A$, and a nonzero functional $\phi$ supported on $B$ annihilating $\lie u B$. Then $v\otimes\phi$ centralizes $U$ and strictly lowers the filtration by powers of $\lie u$ on $\C^4$. The normalizer preserves this filtration and its subgroup acting identically on the graded spaces is normal unipotent. Thus $v\otimes\phi$ lies in the complexified algebra of $R$, contradicting its nonzero $S$-weight. Hence $S$ is scalar and trivial by connectedness in $\SL_4$.
+
+It follows that $\Delta_0$ is discrete and Zariski dense in $V$, hence uniform there by the Malcev hull theorem~\cite[Theorem 2.10]{Rag}, since connected subgroups of real unipotent groups are algebraic. Maximality now gives $V=R=U$. Let $P$ stabilize the flag of successive powers of $\lie u$ on $\R^4$, discarding repetitions. This is a proper parabolic and $U$ is in its unipotent radical. If the containment were strict, the connected normalizer of $U$ inside that radical would be larger by the nilpotent normalizer condition. It is normal unipotent in $H$ since $H$ preserves the flag, contradicting $U=R$. Hence $\Lambda$ contains a lattice in the full unipotent radical of $P$. By Benoist--Miquel~\cite{BM} it has finite covolume, since $G$ is simple up to center, of real rank three, and indecomposability is automatic. This contradiction excludes the hypothesized short unipotent.
+
+\subsection{The remaining thin part}
+Choose a relatively compact open $K$-invariant Zassenhaus neighborhood in the principal log chart with log norm below $\tau$. On an open tail of $E$ every point has a nonidentity element in this neighborhood in its frame, by the injectivity radius and compact power argument above. None is unipotent. Cover the lift of this tail to $X$ by the open sets indexed by nonidentity $\gamma\in\Lambda$ whose conjugates in the respective frames are in the neighborhood. The cover is locally finite by discreteness and compactness of $K$. Normalizing truncated distances to complements gives an equivariant map to the nerve, with the labels acted on by conjugation.
+
+Assign to each simplex the span of the semisimple parts of the principal logs of its labels. These logarithms are intrinsic by conjugation equivariance of the principal branch. On intersections their semisimple parts commute by the short-log argument of Lemma~\ref{return}, and are not all zero. The span consists of simultaneously diagonalizable traceless matrices over $\C$ and has real dimension one, two or three. The assignments are monotone, giving on barycentric subdivision an equivariant simplicial map to the order complex $\mathcal C$ of the nonzero spans with its simplicial topology.
+
+For a $p$-simplex the largest span has dimension at least $p+1$. Its normalizer centralizes it up to finite permutation of the joint eigenspaces. By the trace relation there are at least $p+2$ distinct joint characters. The connected centralizer is a determinant-one block product with symmetric dimension
+\[
+ \sum_{\text{real blocks}}\frac{n(n+1)}2+
+ \sum_{\text{conjugate pairs}} n^2-1 .
+\]
+Replacing a complex pair by two real blocks only increases the bound. The maxima for $p=0,1,2$ are $6,4,3$ from partitions $3+1$, $2+1+1$, $1+1+1+1$. Each stabilizer therefore has zero homology in degree $8-p$ by the free proper action of a finite-index subgroup on the corresponding contractible symmetric space and transfer.
+
+The inclusion of the tail into $Y$ factors through $\Lambda\backslash(X\times\mathcal C)$ by the graph of the equivariant map and projection. Filtering by simplicial skeleta, the relative groups in total degree eight are the sums over $p$-simplex orbits of $H_{8-p}$ of the stabilizers. Indeed the action on chains has no inversions and the attachments are products of stabilizer quotients of $X$ with a simplex relative to its boundary. All three groups vanish. This contradicts the nonzero degree-eight image of the tail, proving Proposition~\ref{slfour}.\hfill$\square$
+
+\section{Proofs of the theorems}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+Apply \S\ref{effective} to a counterexample in dimension eight. For $m\le6$ the only possible rows are the first eight in Table~\ref{inventory}. The single lines and $O_{32}$ are excluded by \S\ref{segments}, and $S_3+B$ by \S\ref{mixed}. The $S_4+2T$ case uses the upstairs argument in \S\ref{segments} and Proposition~\ref{two}. These arguments allow the polynomial quotient whenever it is used.
+
+For $m=8$ we have the original affine action. Of the 22 entries, eleven are excluded by \S\ref{segments}, two by Proposition~\ref{two} and two by Proposition~\ref{orthline}. Sections~\ref{mixed} and~\ref{lineb} exclude the three rows with $B$, and \S\ref{rotation} excludes two more. In the last two rows, $O_{33}+2T$ and $S_4+K_3+T$, the projection to the noncompact adjoint group is discrete and faithful by \S\ref{effective}. It is locally of type $\SL_4(\R)$ by the exterior-square isogeny in the first case and removal of the compact factor in the second. Take the full inverse image in $\SL_4(\R)$, then a torsion-free finite-index subgroup by Selberg's lemma. This is isomorphic to a finite-index subgroup of the original projection, so the oriented compact affine cover still supplies nonzero $H_8$. Proposition~\ref{slfour} forces a lattice, excluded by the vanishing and fixed-point argument of \S\ref{effective}.
+
+Hence $m=7$. Proposition~\ref{fiber} and the single-block exclusions of \S\ref{segments} give the stated central extension with an affine crystallographic quotient. If the quotient were virtually solvable so would be the original group. Conversely the product of a seven-dimensional counterexample with integer translations has a compact covering set obtained by multiplying by $[0,1]$. The compact return test bounds the integer first and then leaves finitely many horizontal elements. This proves the equivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+In dimension seven the same exclusions for $m\le6$ apply. In particular for $W=S_4+2T$ the tangent kernel has dimension at most one and no discarded simple ideal occurs. For $m=7$ all coordinates can be taken affine. The first ten seven-dimensional entries in Table~\ref{inventory} are excluded by \S\ref{segments}, the next three by \S\S\ref{mixed} and~\ref{rotation}. Proposition~\ref{split6} excludes the split six with a line. The full $(5,2)$ case and the other two irreducible sevens are excluded in \S\S\ref{sevenforms}--\ref{degree}. This exhausts the list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorems~\ref{seven} and~\ref{reduction} give $A(8)$. Products with integer translations give every lower dimension. The argument following \eqref{dimension} gives virtual polycyclicity. For complete affine manifolds the developing map identifies the universal cover with the full affine space and the deck group with a crystallographic group, giving the last assertion.
+\end{proof}
+
+\paragraph{Finite calculations.}
+The companion program checks the entries of Table~\ref{inventory} from the block data of \S\ref{modules}, recomputes small Weyl products and tests \eqref{pal}, \eqref{bothoutputs}--\eqref{bothinputs}, \eqref{pole}, \eqref{triangle} and \eqref{denom} on exact examples. It also tests exterior identities, finite height paths and centralizer dimensions. The classification, density and uniform estimates, and the homology and degree arguments rely on the proofs above.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\footnotesize
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.1em plus .1em minus .05em}
+
+\bibitem{AMSodd}
+H.~Abels, G.~A. Margulis and G.~A. Soifer,
+\paper{10.4310/jdg/1090351104}{On the Zariski closure of the linear part of a properly discontinuous group of affine transformations},
+J. Differential Geom. \textbf{60} (2002), no.~2, 315--344.
+
+\bibitem{AMSform}
+H.~Abels, G.~A. Margulis and G.~A. Soifer,
+\paper{10.1007/s10711-010-9554-z}{The linear part of an affine group acting properly discontinuously and leaving a quadratic form invariant},
+Geom. Dedicata \textbf{153} (2011), no.~1, 1--46.
+
+\bibitem{AMSproblems}
+H.~Abels, G.~A. Margulis and G.~A. Soifer,
+\href{https://arxiv.org/abs/2011.12788}{\emph{The Auslander conjecture for dimension less than 7 (RF)}},
+arXiv:2011.12788 (2020), \S8.
+
+\bibitem{AMSline}
+H.~Abels, G.~A. Margulis and G.~A. Soifer,
+\paper{10.4171/GGD/1016}{Affine groups acting on $\R^{2n+2}$ with the semisimple part $\SO(n+1,n)$},
+Groups Geom. Dyn. \textbf{20} (2026), no.~4, 1149--1165.
+
+\bibitem{AMSS}
+H.~Abels, G.~A. Margulis, R.~Slutsky and G.~A. Soifer,
+\paper{10.1007/s00222-026-01465-x}{Affine groups acting properly discontinuously},
+Invent. Math., published online December 11, 2026.
+
+\bibitem{Auslander}
+L.~Auslander,
+\paper{10.1016/0040-9383(64)90012-6}{The structure of complete locally affine manifolds},
+Topology \textbf{3} (1964), suppl.~1, 131--139.
+
+\bibitem{BHV}
+B.~Bekka, P.~de la Harpe and A.~Valette,
+\paper{10.1017/CBO9780511542749}{Kazhdan's Property $(T)$},
+New Mathematical Monographs 11, Cambridge University Press, Cambridge, 2008.
+
+\bibitem{Ben}
+Y.~Benoist,
+\paper{10.1007/PL00001613}{Propri\'et\'es asymptotiques des groupes lin\'eaires},
+Geom. Funct. Anal. \textbf{7} (1997), no.~1, 1--47.
+
+\bibitem{BM}
+Y.~Benoist and S.~Miquel,
+\paper{10.1215/00127094-2019-0082}{Arithmeticity of discrete subgroups containing horospherical lattices},
+Duke Math. J. \textbf{169} (2020), no.~8, 1485--1539.
+
+\bibitem{DP}
+K.~Dekimpe and N.~Petrosyan,
+\paper{10.1090/S0002-9947-2014-06160-6}{Crystallographic actions on contractible algebraic manifolds},
+Trans. Amer. Math. Soc. \textbf{367} (2015), no.~4, 2765--2786.
+
+\bibitem{FG}
+D.~Fried and W.~M. Goldman,
+\paper{10.1016/0001-8708(83)90053-1}{Three-dimensional affine crystallographic groups},
+Adv. Math. \textbf{47} (1983), no.~1, 1--49.
+
+\bibitem{KM}
+D.~Y. Kleinbock and G.~A. Margulis,
+\paper{10.2307/120997}{Flows on homogeneous spaces and Diophantine approximation on manifolds},
+Ann. of Math. (2) \textbf{148} (1998), no.~1, 339--360.
+
+\bibitem{Rag}
+M.~S. Raghunathan,
+\paper{10.1007/978-3-642-86426-1}{Discrete Subgroups of Lie Groups},
+Ergebnisse der Mathematik und ihrer Grenzgebiete 68, Springer, Berlin, 1972.
+
+\bibitem{Sauers}
+SauersML, \href{https://github.com/SauersML/group-approximation/blob/main/research/auslander-conjecture-affine-crystallographic-groups.md}{\emph{Group approximation. Notes on affine crystallographic groups}} (2026).
+See the arguments on \href{https://github.com/SauersML/group-approximation/blob/main/research/crystallographic-quotients-of-dimension-six-proof.md}{six-dimensional quotients} and \href{https://github.com/SauersML/group-approximation/blob/main/research/proper-actions-have-discrete-lorentz-part-proof.md}{Lorentz projections}.
+
+\bibitem{Selberg}
+A.~Selberg,
+\href{https://mathweb.tifr.res.in/Documents/Publications/Studies/Function_Theory.pdf\#page=170}{\emph{On discontinuous groups in higher-dimensional symmetric spaces}},
+in \emph{Contributions to Function Theory}, Tata Institute of Fundamental Research, Bombay, 1960, 147--164.
+
+\bibitem{Starkov}
+A.~N. Starkov,
+\href{https://www.heldermann.de/JLT/JLT12/JLT122/jlt12025.htm}{\emph{Vanishing of the first cohomologies for lattices in Lie groups}},
+J. Lie Theory \textbf{12} (2002), no.~2, 449--460.
+
+\bibitem{Tomanov}
+G.~Tomanov,
+\paper{10.1134/S008154381601017X}{Properly discontinuous group actions on affine homogeneous spaces},
+Proc. Steklov Inst. Math. \textbf{292} (2016), no.~1, 260--271.
+
+\bibitem{Seven}
+P.~Wu and Q.~Peng,
+\paper{10.5281/zenodo.25673770}{Auslander's conjecture in dimension seven},
+Zenodo (2026).
+
+\bibitem{Ends}
+P.~Wu and Q.~Peng,
+\paper{10.5281/zenodo.25672476}{Finite-volume ends and homological dimension of discrete subgroups in higher real rank},
+Zenodo (2026).
+
+\bibitem{Split}
+P.~Wu and Q.~Peng,
+\paper{10.5281/zenodo.25671020}{The split $G_2$ case of Auslander's conjecture and homological dimension in real rank two},
+Zenodo (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

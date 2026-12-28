@@ -1,0 +1,27 @@
+{
+  "title": "Auslander's conjecture in dimension eight",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>Every group acting properly discontinuously and cocompactly by affine transformations of real eight-space is virtually polycyclic. The argument allows arbitrary Levi factors and couplings between the real constituents. It reduces an eight-dimensional counterexample to an affine seven-dimensional quotient by a central cyclic action, including a rank-one unipotent shear.</p><p>The seven-dimensional proof uses a sign inequality on point-hyperplane flags for the split orthogonal six and a degree obstruction for the standard representation of SO(4,3) and the split group of type G₂. A lattice criterion for discrete subgroups of SL₄(ℝ) with nonzero eighth homology handles two of the eight-dimensional cases.</p>",
+  "keywords": [
+    "Auslander conjecture",
+    "affine crystallographic groups",
+    "complete affine manifolds",
+    "Levi decomposition",
+    "discrete subgroups",
+    "homological dimension"
+  ]
+}
